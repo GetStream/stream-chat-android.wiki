@@ -23,27 +23,35 @@ The Android SDK enables you to build any type of chat or messaging experience fo
 ### Initialize SDK
 As a first step, you need to initialize each of the SDK components. Most of the times, this will happen only once in the _Application_ class:
 ```kotlin
-val client = ChatClient.Builder(apiKey, context)
+val client = ChatClient.Builder(apiKey = "apiKey", appContext = applicationContext)
     .logLevel(ChatLogLevel.ALL)
     .build()
 
-val domain = ChatDomain.Builder(client, user, context)
+val domain = ChatDomain.Builder(client = client, appContext = applicationContext)
     .offlineEnabled()
     .build()
 
-val ui = ChatUI.Builder(context).build()
+val ui = ChatUI.Builder(appContext = applicationContext).build()
 ```
 Every _Builder_ expose multiple methods that allow different SDK configuration.
 
 ### Connect User
 The next step is connecting the user:
 ```kotlin
-ChatClient.instance().connectUser(chatUser, user.token)
+val user = User(
+    id = "bender",
+    extraData = mutableMapOf(
+        "name" to "Bender",
+        "image" to "https://bit.ly/321RmWb",
+    ),
+)
+
+ChatClient.instance().connectUser(user = user, token = "userToken")
     .enqueue { result ->
         if (result.isSuccess) {
             // Handle success
         } else {
-           // Handle error
+            // Handle error
         }
     }
 ```
