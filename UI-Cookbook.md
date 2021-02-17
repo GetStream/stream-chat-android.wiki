@@ -1,5 +1,5 @@
 
-This cookbook provides additional information on how to use `UI Components` SDK.
+This cookbook provides additional information on how to use `UI SDK`.
 Comparing to Docs, it contains more advanced code snippets with explanations
 
 #### Summary
