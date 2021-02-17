@@ -39,8 +39,8 @@ Every _Builder_ expose multiple methods that allow different SDK configuration.
 The next step is connecting the user:
 ```kotlin
 ChatClient.instance().connectUser(chatUser, user.token)
-    .enqueue { connectionData ->
-        if (connectionData.isSuccess) {
+    .enqueue { result ->
+        if (result.isSuccess) {
             // Handle success
         } else {
            // Handle error
