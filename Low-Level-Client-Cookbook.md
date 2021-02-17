@@ -1,1 +1,2 @@
-WIP
+
+This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
