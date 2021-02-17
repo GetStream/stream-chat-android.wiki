@@ -11,4 +11,4 @@
 # `UI Component` Documentation
 
 - [UI Cheat Sheet]() Real-world code examples showcasing the usage of the SDK.
-- [[Dokka]] //TODO Describe
+- [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html)
