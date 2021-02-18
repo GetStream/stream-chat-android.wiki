@@ -6,6 +6,9 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Setup](#setup)
   * [Initialize SDK](#initialize-sdk)
   * [Connect User](#connect-user)
+* [Channel List](#channel-list)
+  * [Querying Channels](#querying-channels)
+  * [Paginating Channels](#paginating-channels) 
 * [Logging](#logging)
   * [Enabling logs](#enabling-logs)
   * [Intercepting logs](#intercepting-logs)
@@ -57,6 +60,65 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
     }
 }
 ```
+## Channel List
+
+#### Querying Channels
+
+```kotlin
+val request = QueryChannelsRequest( 
+    filter = Filters.and( 
+        Filters.eq("type", "messaging"), 
+        Filters.`in`("members", listOf("thierry")), 
+    ), 
+    offset = 0, 
+    limit = 10, 
+    querySort = QuerySort.desc("last_message_at") 
+).apply { 
+    watch = true 
+    state = true 
+} 
+ 
+client.queryChannels(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channels: List<Channel> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Paginating Channels
+
+```kotlin
+// Get the first 10 channels
+FilterObject filter = Filters.in("members", "thierry");
+int offset = 0;
+int limit = 10;
+QuerySort<Channel> sort = new QuerySort<>();
+int messageLimit = 0;
+int memberLimit = 0;
+QueryChannelsRequest request = new QueryChannelsRequest(filter, offset, limit, sort, messageLimit, memberLimit);
+
+client.queryChannels(request).enqueue(result -> {
+    if (result.isSuccess()) {
+        List<Channel> channels = result.data();
+    } else {
+        // Handle result.error()
+    }
+});
+
+// Get the second 10 channels
+int nextOffset = 10; // Skips first 10
+QueryChannelsRequest nextRequest = new QueryChannelsRequest(filter, nextOffset, limit, sort, messageLimit, memberLimit);
+client.queryChannels(nextRequest).enqueue(result -> {
+    if (result.isSuccess()) {
+        List<Channel> channels = result.data();
+    } else {
+        // Handle result.error()
+    }
+});
+```
+
 
 ## Logging
 
