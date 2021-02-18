@@ -1,0 +1,87 @@
+
+This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
+
+## Summary
+
+* [Setup](#setup)
+  * [Initialize SDK](#initialize-sdk)
+  * [Connect User](#connect-user)
+* [Logging](#logging)
+  * [Enabling logs](#enabling-logs)
+  * [Intercepting logs](#intercepting-logs)
+
+---
+
+Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-android/issues) and suggest a new topic!
+
+---
+
+## Setup
+
+#### Initialize SDK
+ 
+As a first step, you need to initialize `ChatClient`, which is the main entry point for all operations in the library. You should only create the client once and re-use it across your application. Typically `ChatClient` is initialized in `Application` class: 
+
+```kotlin
+class App : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+        val client = ChatClient.Builder("apiKey", context).build()
+
+        // Static reference to initialised client 
+        val staticClientRef = ChatClient.instance()
+    }
+}
+```
+
+### Connect User
+
+The next step is connecting the user. A valid StreamChat token is all you need to properly set your current app user as the current user of ChatClient. This token can't be created locally and it must be provided by your backend.
+
+```kotlin
+val user = User(
+    id = "bender",
+    extraData = mutableMapOf(
+        "name" to "Bender",
+        "image" to "https://bit.ly/321RmWb",
+    ),
+)
+
+ChatClient.instance().connectUser(user = user, token = "userToken")
+    .enqueue { result ->
+        if (result.isSuccess) {
+            // Handle success
+        } else {
+            // Handle error
+    }
+}
+```
+
+## Logging
+
+### Enabling logs
+
+By default, logging is disabled. You can enable logs and set a log level when initializing `ChatClient`:
+
+```kotlin
+val client = ChatClient.Builder("apiKey", context)
+    .logLevel(ChatLogLevel.ALL)
+    .build()
+```
+
+### Intercepting logs
+
+If you need to intercept logs, you can also pass in your own `ChatLoggerHandler`:
+
+```kotlin
+val client = ChatClient.Builder("apiKey", context)
+    .logLevel(ChatLogLevel.ALL)
+    .loggerHandler(object : ChatLoggerHandler {
+        override fun logD(tag: Any, message: String) {
+            // custom logging
+        }
+        ...
+     })
+     .build()
+```
