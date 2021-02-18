@@ -63,6 +63,13 @@ allprojects {
 Open up the app module's `build.gradle` script and make the following changes:
 
 ```groovy
+android {
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
 dependencies {
     implementation "io.getstream:stream-chat-android-client:$stream_version"
 }
@@ -158,11 +165,6 @@ viewModelScope.launch {
     val channelControllerResult = client.queryChannels(request).await()
 }
 ```
-
-
-
-
-
 
 ## Channel List
 
