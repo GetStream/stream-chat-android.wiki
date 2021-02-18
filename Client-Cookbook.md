@@ -35,6 +35,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Logging](#logging)
   * [Enabling logs](#enabling-logs)
   * [Intercepting logs](#intercepting-logs)
+  * [Finding logs](#finding-logs)
 
 ---
 
@@ -57,6 +58,18 @@ class App : Application() {
 
         // Static reference to initialised client 
         val staticClientRef = ChatClient.instance()
+    }
+}
+```
+
+With this, you will be able to retrieve instances of the different components from any part of your application using `instance()`. Here's an example:
+
+```kotlin
+class MainActivity: AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val chatClient = ChatClient.instance()
     }
 }
 ```
@@ -413,3 +426,17 @@ val client = ChatClient.Builder("apiKey", context)
      })
      .build()
 ```
+
+### Finding logs
+
+All SDK log tags have the `Chat:` prefix, so you can filter for that those in the logs:
+
+```bash
+adb logcat com.your.package | grep "Chat:"
+```
+
+Here's a set of useful tags for debugging network communication:
+
+- `Chat:Http`
+- `Chat:Events`
+- `Chat:SocketService`
