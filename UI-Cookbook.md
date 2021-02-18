@@ -121,8 +121,39 @@ This is how default channel list should look like:
 | --- | --- |
 |<img width="300" alt="Screenshot 2021-02-18 at 09 24 21" src="https://user-images.githubusercontent.com/17440581/108333708-877aaf00-71d1-11eb-9998-1a68e1b8fe63.png">|<img width="300" alt="Screenshot 2021-02-18 at 09 23 59" src="https://user-images.githubusercontent.com/17440581/108333703-85b0eb80-71d1-11eb-8fb0-551dd5065587.png">|
 
+From that point, _ChannelListHeaderView_ will be able to display the current user avatar as well as online status, while _ChannelListView_ will display different channels view states, as well as channel's pagination, which will be handled automatically.
 _ChannelListViewModelFactory_ allows customizing _filter_ and _sort_ options. You can find more about possible options [here](https://getstream.io/chat/docs/android/query_channels/?language=java#common-filters-by-use-case).
 
 ### Handling Channel Actions
+_ChannelListHeaderView_ and _ChannelListView_ comes with a set of channel actions out of the box. Actions on _ChannelListView_ items are available on swipe. You can:
+* See current user avatar
+* See current user online status
+* See channel members
+* Delete the channel if you have sufficient permissions
+* Leave the channel if it's a group channel
+
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 11 25 14" src="https://user-images.githubusercontent.com/17440581/108343344-1ee4ff80-71dc-11eb-9914-6dac8670f4d1.png">|<img width="300" alt="Screenshot 2021-02-18 at 11 25 43" src="https://user-images.githubusercontent.com/17440581/108343348-20162c80-71dc-11eb-9dc5-43fff7c860c9.png">|
+
+There are some actions (e.g. clicking on the current user avatar, member, channel, or _Viewing Info_) that require additional handling:
+```kotlin
+channelListHeaderView.setOnActionButtonClickListener {
+    // Handle Action Button Click
+}
+channelListHeaderView.setOnUserAvatarClickListener {
+    // Handle User Avatar Click
+}
+channelListView.setChannelItemClickListener { channel ->
+    // Handle Channel Click
+}
+channelListView.setChannelInfoClickListener { channel ->
+    // Handle Channel Info Click 
+}
+channelListView.setUserClickListener { user ->
+    // Handle Member Click 
+}
+```
+
 ### Creating Custom View Model Factory
 ### Other Customizations
