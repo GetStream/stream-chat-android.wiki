@@ -16,7 +16,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Chat View](#chat-view)
   * [Creating Chat Layout](#creating-chat-layout)
   * [Binding Chat View Models](#binding-chat-view-models)
-  * [Handling ChatActions](#handling-chat-actions)
+  * [Handling Chat Actions](#handling-chat-actions)
   * [Chat Customizations](#chat-ustomizations)
   * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 
@@ -514,8 +514,52 @@ val backHandler = {
 messageListHeaderView.setBackButtonClickListener(backHandler)
 // You should also consider overriding default Activity's back button behaviour
 ```
+At that point you should be able to display the default chat view:
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 13 20 59" src="https://user-images.githubusercontent.com/17440581/108359070-ccadd980-71ef-11eb-9866-f6d19bb346bb.png">|<img width="300" alt="Screenshot 2021-02-18 at 13 19 49" src="https://user-images.githubusercontent.com/17440581/108359061-cb7cac80-71ef-11eb-8325-441fe9674900.png">|
+
+From that point, you will be able to display and send messages, conduct different actions, as well as view different channel info.
 
 ### Handling Chat Actions
+_MessageListView_ and _ChannelListView_ comes with a set of actions out of the box which is available by long-pressing a message. There are multiple available actions:
+* Adding reaction
+* Reply
+* Thread reply
+* Copy message
+* Edit message (if you are an owner)
+* Delete message (if you are an owner)
+* Flag message (if it doesn't belong to you)
+* Mute user who sends a message (if it doesn't belong to you)
+* Block user who sends a message (if it doesn't belong to you)
+
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 13 21 15" src="https://user-images.githubusercontent.com/17440581/108359695-9c1a6f80-71f0-11eb-8850-533f81e23d55.png">|<img width="300" alt="Screenshot 2021-02-18 at 13 20 15" src="https://user-images.githubusercontent.com/17440581/108359693-9ae94280-71f0-11eb-9abc-bd22b13b620d.png">|
+
+Most of the actions work out of the box but there is a possibility to change its behavior using different listeners and handlers:
+```kotlin
+messageListHeaderView.setTitleClickListener {
+    // Handle title click
+}
+messageListView.setMessageClickListener { message ->
+    // Handle message click
+}
+messageListView.setAttachmentClickListener { message, attachment ->
+    // Handle attachment click
+}
+messageListView.setMessageEditHandler { message ->
+    // Handle edit message
+}
+messageListView.setMessageDeleteHandler { message ->
+    // Handle edit message
+}
+messageInputView.setOnSendButtonClickListener {
+    // Handle send button click
+}
+```
+The full lists of available listeners and handlers are available [here (MessageListHeaderView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list.header/-message-list-header-view/index.html), [here (MessageListView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-view/index.html), and [here (MessageInputView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.input/-message-input-view/index.html)
+
 ### Chat Customizations
 ### Creating Custom Message List View Model Factory
 
