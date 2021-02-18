@@ -112,6 +112,15 @@ client.queryChannels(request).enqueue(result -> {
 });
 ```
 
+If you are using Kotlin Coroutines, you can await the result of `Call` in a suspending way:
+
+```kotlin
+viewModelScope.launch {
+    // Safe to call from any CoroutineContext
+    val channelControllerResult = client.queryChannels(request).await()
+}
+```
+
 
 
 
