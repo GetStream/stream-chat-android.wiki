@@ -7,6 +7,11 @@ Comparing to Docs, it contains more advanced code snippets with explanations
 * [Setup](#setup)
   * [Initialize SDK](#initialize-sdk)
   * [Connect User](#connect-user)
+* [List of Channels](#list-of-channels)
+  * [Creating Layout](#creating-layout)
+  * [Binding View Model](#binding-view-model)
+  * [Creating Custom View Model Factory](#creating-custom-view-model-factory)
+  * [Other Customizations](#other-customizations)
 
 ---
 
@@ -56,3 +61,11 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
     }
 ```
 For more detailed examples see [[Low-Level-Client Cookbook]].
+
+## List of Channels
+The SDK provides two views: _ChannelListHeaderView_ and _ChannelListView_ which works best together to display the channel's list and other useful information.
+
+### Creating Layout
+### Binding View Model
+### Creating Custom View Model Factory
+### Other Customizations
