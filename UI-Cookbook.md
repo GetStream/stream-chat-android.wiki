@@ -309,6 +309,7 @@ channelListView.setLoadingView(loadingView, FrameLayout.LayoutParams(MATCH_PAREN
 
 ### Creating Custom View Model Factory
 _ChannelListView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _ChannelListItemViewHolderFactory_. Let's make an example that displays the channel's photo, name, and member count:
+
 <img width="300" alt="Screenshot 2021-02-18 at 12 07 30" src="https://user-images.githubusercontent.com/17440581/108349150-f0b6ee00-71e2-11eb-9422-aab8434cbcd7.png">
 
 In order to achieve such effect, we need to do the following steps. We are going to use _View Binding_ to simplify things:
