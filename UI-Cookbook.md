@@ -71,7 +71,7 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
         }
     }
 ```
-For more detailed examples see [[Low-Level-Client Cookbook]].
+For more detailed examples see [Client Cookbook](https://github.com/GetStream/stream-chat-android/wiki/Client-Cookbook).
 
 ## Channel List
 The SDK provides two views: _ChannelListHeaderView_ and _ChannelListView_ which work best together to display the channel and other useful information.
