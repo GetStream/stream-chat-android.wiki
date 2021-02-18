@@ -1,11 +1,16 @@
 
 This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
 
+---
+
+**Chat Client or LLC (low-level client)** is a low-level client for making API calls and receiving chat events. This library integrates directly with Stream Chat APIs and does not include state handling or UI. This library supports both Kotlin and Java usage, but we strongly recommend using Kotlin.
+
 ## Summary
 
 * [Setup](#setup)
-  * [Initialize SDK](#initialize-sdk)
-  * [Connect User](#connect-user)
+  * [Adding Required Dependencies](#adding-required-dependencies)
+  * [Initializing SDK](#initializing-sdk)
+  * [Connecting User](#connecting-user)
 * [Calling SDK methods](#calling-sdk-methods)
   * [Executing calls asynchronously](#executing-calls-asynchronously)
   * [Executing calls synchronously](#executing-calls-synchronously)
@@ -45,7 +50,29 @@ Didn't find what you were looking for? Open an [issue in our repo](https://githu
 
 ## Setup
 
-#### Initialize SDK
+#### Adding Required Dependencies
+
+Update your repositories in the project level `build.gradle` file:
+
+```groovy
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+```
+
+Open up the app module's `build.gradle` script and make the following changes:
+
+```groovy
+dependencies {
+    implementation "io.getstream:stream-chat-android-client:$stream_version"
+}
+```
+
+> For the latest version, check the [Releases page](https://github.com/GetStream/stream-chat-android/releases).
+
+#### Initializing SDK
  
 As a first step, you need to initialize `ChatClient`, which is the main entry point for all operations in the library. You should only create the client once and re-use it across your application. Typically `ChatClient` is initialized in `Application` class: 
 
@@ -74,7 +101,7 @@ class MainActivity: AppCompatActivity() {
 }
 ```
 
-### Connect User
+#### Connecting User
 
 The next step is connecting the user. A valid StreamChat token is all you need to properly set your current app user as the current user of ChatClient. This token can't be created locally and it must be provided by your backend.
 
