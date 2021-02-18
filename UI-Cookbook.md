@@ -22,7 +22,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
     * [Changing Messages Style](#changing-messages-style)
   * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 * [Suggestion List View](#suggestion-list-view)
-  *[Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
+  * [Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
 
 ---
 
