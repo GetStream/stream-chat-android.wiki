@@ -74,7 +74,7 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
 For more detailed examples see [[Low-Level-Client Cookbook]].
 
 ## Channel List
-The SDK provides two views: _ChannelListHeaderView_ and _ChannelListView_ which works best together to display the channel's list and other useful information.
+The SDK provides two views: _ChannelListHeaderView_ and _ChannelListView_ which work best together to display the channel and other useful information.
 
 ### Creating Layout
 ```xml
