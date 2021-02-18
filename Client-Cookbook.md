@@ -37,6 +37,9 @@
   * [Rejecting an Invite](#rejecting-an-invite)
   * [Querying for Accepted Invites](#querying-for-accepted-invites)
   * [Querying for Rejected Invites](#querying-for-rejected-invites)
+* [Deleting and Hiding a Channel](#deleting-and-hiding-a-channel)
+  * [Deleting a Channel](#deleting-a-channel)
+  * [Hiding a Channel](#hiding-a-channel)
 * [Events](#events)
   * [Listening for Channel Events](#listening-for-channel-events)
   * [Listening for Client Events](#listening-for-client-events)
@@ -523,6 +526,59 @@ val request = QueryChannelsRequest(
 client.queryChannels(request).enqueue { result -> 
     if (result.isSuccess) { 
         val channels: List<Channel> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+## Deleting and Hiding a Channel
+
+#### Deleting a Channel
+
+You can delete a Channel using the delete method. This marks the channel as deleted and hides all the content.
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+ 
+channelClient.delete().enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Hiding a Channel
+
+Hiding a channel will remove it from query channel requests for that user until a new message is added. Please keep in mind that hiding a channel is only available to members of that channel.
+
+Optionally you can also clear the entire message history of that channel for the user. This way, when a new message is received, it will be the only one present in the channel.
+
+```kotlin
+// Hides the channel until a new message is added there 
+channelClient.hide().enqueue { result -> 
+    if (result.isSuccess) { 
+        // Channel is hidden 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+// Shows a previously hidden channel 
+channelClient.show().enqueue { result -> 
+    if (result.isSuccess) { 
+        // Channel is shown 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+
+// Hide the channel and clear the message history 
+channelClient.hide(clearHistory = true).enqueue { result -> 
+    if (result.isSuccess) { 
+        // Channel is hidden 
     } else { 
         // Handle result.error() 
     } 
