@@ -16,6 +16,7 @@
   * [Querying Channels](#querying-channels)
   * [Paginating Channels](#paginating-channels) 
 * [Channel](#channel)
+  * [Creating a Channel](#creating-a-channel)
   * [Paginating Messages](#paginating-messages)
 * [Message List](#message-list)
   * [Sending a Message](#sending-a-message)
@@ -227,6 +228,48 @@ client.queryChannels(nextRequest).enqueue(result -> {
 
 ## Channel
 
+#### Creating a Channel
+
+The example below shows how to set up a channel:
+
+```kotlin
+val channelClient = client.channel(channelType = "messaging", channelId = "travel") 
+ 
+val extraData = mutableMapOf<String, Any>( 
+    "name" to "Awesome channel about traveling" 
+) 
+ 
+// Creating a channel with the low level client 
+channelClient.create(extraData).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel: Channel = result.data() 
+        // Use channel by calling methods on channelClient 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+```
+
+#### Watching a Channel
+
+The call to `channel.watch` does a few different things in one API call:
+
+It creates the channel if it doesn't exist yet (if this user has the right permissions to create a channel)
+It queries the channel state and returns members, watchers and messages
+It watches the channel state and tells the server that you want to receive events when anything in this channel changes
+
+```kotlin
+val channelClient = client.channel(channelType = "messaging", channelId = "general") 
+ 
+channelClient.watch().enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel: Channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
 #### Paginating Messages
 
 ```kotlin
@@ -252,6 +295,130 @@ channelClient.query(request).enqueue { result ->
         // Handle result.error() 
     } 
 }
+
+#### Updating a Channel
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+ 
+channelClient.update( 
+    message = Message( 
+        text = "Thierry changed the channel color to green" 
+    ), 
+    extraData = mapOf( 
+        "name" to "myspecialchannel", 
+        "color" to "green", 
+    ), 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Changing Channel Members
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+ 
+// Add members with ids "thierry" and "josh" 
+channelClient.addMembers("thierry", "josh").enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel: Channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+// Remove member with id "tommaso" 
+channelClient.removeMembers("tommaso").enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel: Channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Inviting to a Channel
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+val data = mapOf( 
+    "members" to listOf("thierry", "tommaso"), 
+    "invites" to listOf("nick") 
+) 
+ 
+channelClient.create(data).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Accepting an invite
+
+```kotlin
+channelClient.acceptInvite( 
+    message = "Nick joined this channel!" 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Rejecting invites
+
+```kotlin
+channelClient.rejectInvite().enqueue { result ->  
+    if (result.isSuccess) {  
+        // Invite rejected  
+    } else {  
+        // Handle result.error()  
+    }  
+}
+```
+
+#### Querying for accepted invites
+
+```kotlin
+val request = QueryChannelsRequest( 
+    filter = Filters.eq("invite", "accepted"), 
+    offset = 0, 
+    limit = 10 
+) 
+client.queryChannels(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channels: List<Channel> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Querying for rejected invites
+
+```kotlin
+val request = QueryChannelsRequest( 
+    filter = Filters.eq("invite", "rejected"), 
+    offset = 0, 
+    limit = 10 
+) 
+client.queryChannels(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channels: List<Channel> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
 
 ## Message List
 
