@@ -6,6 +6,9 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Setup](#setup)
   * [Initialize SDK](#initialize-sdk)
   * [Connect User](#connect-user)
+* [Calling SDK methods](#calling-sdk-methods)
+  * [Executing calls asynchronously](#executing-calls-asynchronously)
+  * [Executing calls synchronously](#executing-calls-synchronously)
 * [Channel List](#channel-list)
   * [Querying Channels](#querying-channels)
   * [Paginating Channels](#paginating-channels) 
@@ -80,6 +83,40 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
     }
 }
 ```
+
+## Calling SDK methods
+
+Most SDK methods return `Call` object, which is basically a pending operation waiting to be ran.
+
+#### Executing calls synchronously
+
+You can execute a `Call` synchronously, in a blocking way, using the `execute` method:
+
+```kotlin
+// Only call this from a background thread
+val result = client.queryChannels().execute()
+```
+
+#### Executing calls asynchronously
+
+You can execute a `Call` asynchronously, on a background thread, using `enqueue` method 
+
+```kotlin
+// Safe to call from the main thread
+client.queryChannels(request).enqueue(result -> {
+    if (result.isSuccess()) {
+        List<Channel> channels = result.data();
+    } else {
+        // Handle result.error()
+    }
+});
+```
+
+
+
+
+
+
 ## Channel List
 
 #### Querying Channels
@@ -166,7 +203,95 @@ channelClient.query(request).enqueue { result ->
         // Handle result.error() 
     } 
 }
+
+## Message List
+
+#### Sending a Message
+
+You can send a simple message using the `sendMessage` call: 
+
+```kotlin
+val channelClient = client.channel("messaging", "channel-id") 
+val message = Message(text = "Sample message") 
+channelClient.sendMessage(message).enqueue { result -> /* ... */ }
 ```
+
+#### Sending a Message with Attachment
+
+You can send a message with an attachment using the `sendMessage` call: 
+
+```kotlin 
+val message = Message( 
+    text = "Sample message", 
+    attachments = mutableListOf(
+        Attachment( 
+            type = "image", 
+            imageUrl = "https://bit.ly/2K74TaG", 
+            thumbUrl = "https://bit.ly/2Uumxti"
+        ) 
+    )
+) 
+channelClient.sendMessage(message).enqueue { result -> /* ... */ }
+```
+
+#### Getting a Message
+
+You can get a single message by its ID using the `getMessage` call:
+
+```kotlin
+channelClient.getMessage("message-id").enqueue { result -> /* ... */ }
+```
+
+#### Updating a Message
+
+You can edit a message by calling `updateMessage` and including a message with an ID:
+
+```kotlin
+message.text = "my updated text" 
+channelClient.updateMessage(message).enqueue { result -> /* ... */ }
+```
+
+#### Deleting a Message
+
+You can delete a message by calling `deleteMessage` and including a message with an ID:
+
+```kotlin
+channelClient.deleteMessage("message-id").enqueue { result -> /* ... */ }
+```
+
+#### Sending a Reaction
+
+You can send a reaction to a message by calling `sendReaction`:
+
+```kotlin
+val channelClient = client.channel("messaging", "channel-id") 
+ 
+// Add reaction 'like' with a custom field 
+val reaction = Reaction( 
+    messageId = "message-id", 
+    type = "like", 
+    score = 1
+) 
+channelClient.sendReaction(reaction).enqueue { result -> /* ... */ }
+
+// Add reaction 'like' and replace all other reactions of this user by it 
+channelClient.sendReaction(reaction, enforceUnique = true).enqueue { result -> /* ... */ }
+```
+
+#### Removing a Reaction
+
+#### Starting a Thread
+
+#### Paginating Thread Replies
+
+#### Searching for Messages
+
+#### Pinning a Message
+
+#### Unpinning a Message
+
+
+
 
 ## Events
 
