@@ -9,6 +9,21 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Channel List](#channel-list)
   * [Querying Channels](#querying-channels)
   * [Paginating Channels](#paginating-channels) 
+* [Channel](#channel)
+  * [Paginating Messages](#paginating-messages)
+* [Message List](#message-list)
+  * [Sending a Message](#sending-a-message)
+  * [Sending a Message with Attachment](#sending-a-message-with-attachment)
+  * [Getting a Message](#getting-a-message)
+  * [Updating a Message](#updating-a-message)
+  * [Deleting a Message](#deleting-a-message)
+  * [Sending a Reaction](#sending-a-reaction)
+  * [Removing a Reaction](#removing-a-reaction)
+  * [Starting a Thread](#starting-a-thread)
+  * [Paginating Thread Replies](#paginating-thread-replies)
+  * [Searching for Messages](#searching-for-messages)
+  * [Pinning a Message](#pinning-a-message)
+  * [Unpinning a Message](#unpinning-a-message) 
 * [Logging](#logging)
   * [Enabling logs](#enabling-logs)
   * [Intercepting logs](#intercepting-logs)
@@ -119,6 +134,34 @@ client.queryChannels(nextRequest).enqueue(result -> {
 });
 ```
 
+## Channel
+
+#### Paginating Messages
+
+```kotlin
+val channelClient = client.channel("messaging", "channelId") 
+val pageSize = 10 
+ 
+// Request for the first page 
+val request = QueryChannelRequest() 
+    .withMessages(pageSize) 
+ 
+channelClient.query(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val messages: List<Message> = result.data().messages 
+        if (messages.size < pageSize) { 
+            // All messages loaded 
+        } else { 
+            // Load next page 
+            val nextRequest = QueryChannelRequest() 
+                .withMessages(LESS_THAN, messages.last().id, pageSize) 
+            // ... 
+        } 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
 
 ## Logging
 
