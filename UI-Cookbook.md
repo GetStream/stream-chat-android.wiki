@@ -17,7 +17,9 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Creating Chat Layout](#creating-chat-layout)
   * [Binding Chat View Models](#binding-chat-view-models)
   * [Handling Chat Actions](#handling-chat-actions)
-  * [Chat Customizations](#chat-ustomizations)
+  * [Chat Customizations](#chat-customizations)
+    * []
+    * []
   * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 
 ---
@@ -163,7 +165,7 @@ channelListView.setUserClickListener { user ->
 The full list of available listeners is available [here (ChannelListHeaderView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list.header/-channel-list-header-view/index.html) and [here (ChannelListView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html).
 
 ### Customizations
-Both views give a possibility to configure its components either by code and attributes. The full list of available methods [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html) and the list of attributes [here](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_header_view.xml) and [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_view.xml).
+Both views give a possibility to configure its components either by code and attributes. You can find the full list of available methods [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html) and the list of attributes [here](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_header_view.xml) and [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_view.xml).
 Let's make an example and create a custom layout in which _ChannelListHeaderView_ won't contain _ActionButton_ and _ChannelListView_ will have a custom loading view with a shimmer effect:
 
 | Light Mode | Dark Mode |
@@ -561,6 +563,12 @@ messageInputView.setOnSendButtonClickListener {
 The full lists of available listeners and handlers are available [here (MessageListHeaderView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list.header/-message-list-header-view/index.html), [here (MessageListView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-view/index.html), and [here (MessageInputView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.input/-message-input-view/index.html)
 
 ### Chat Customizations
+Chat views can be configured either through code (mostly changing behavior) or attributes. Here you can find all available configurations:
+* _MessageListHeaderView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_message_list_header_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list.header/-message-list-header-view/index.html)
+* _MessageListView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_list_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-view/index.html)
+* _MessageInputView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_input_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.input/-message-input-view/index.html)
+#### Changing Components
+#### Changing Messages Style
 ### Creating Custom Message List View Model Factory
 
 
