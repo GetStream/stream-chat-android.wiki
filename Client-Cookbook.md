@@ -8,7 +8,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 ## Summary
 
 * [Setup](#setup)
-  * [Adding Required Dependencies](#adding-required-dependencies)
+  * [Adding Dependencies](#adding-dependencies)
   * [Initializing SDK](#initializing-sdk)
   * [Connecting User](#connecting-user)
 * [Calling SDK methods](#calling-sdk-methods)
@@ -50,7 +50,7 @@ Didn't find what you were looking for? Open an [issue in our repo](https://githu
 
 ## Setup
 
-#### Adding Required Dependencies
+#### Adding Dependencies
 
 Update your repositories in the project level `build.gradle` file:
 
