@@ -1,7 +1,5 @@
 
-This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
-
----
+> This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
 
 **Chat Client or LLC (low-level client)** is a low-level client for making API calls and receiving chat events. This library integrates directly with Stream Chat APIs and does not include state handling or UI. This library supports both Kotlin and Java usage, but we strongly recommend using Kotlin.
 
