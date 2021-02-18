@@ -18,8 +18,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding Chat View Models](#binding-chat-view-models)
   * [Handling Chat Actions](#handling-chat-actions)
   * [Chat Customizations](#chat-customizations)
-    * []
-    * []
+    * [Changing Components](#changing-components)
+    * [Changing Messages Style](#changing-messages-style)
   * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 
 ---
@@ -567,8 +567,167 @@ Chat views can be configured either through code (mostly changing behavior) or a
 * _MessageListHeaderView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_message_list_header_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list.header/-message-list-header-view/index.html)
 * _MessageListView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_list_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-view/index.html)
 * _MessageInputView_ - [attributes](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_input_view.xml), [methods](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.input/-message-input-view/index.html)
+
 #### Changing Components
+Let's slightly change the chat view by hiding the user avatar in the header and providing a custom empty state view.
+
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 14 22 49" src="https://user-images.githubusercontent.com/17440581/108363318-10571200-71f5-11eb-8c39-b593cd5c3fe8.png">|<img width="300" alt="Screenshot 2021-02-18 at 14 23 07" src="https://user-images.githubusercontent.com/17440581/108363322-11883f00-71f5-11eb-8600-8a18f73f63d7.png">|
+We need to do following step to achieve that:
+1. Modify _MessageListHeaderView_ layout:
+```xml
+    <io.getstream.chat.android.ui.message.list.header.MessageListHeaderView
+        android:id="@+id/messagesHeaderView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:streamUiMessageListHeaderShowUserAvatar="false"
+        />
+```
+
+2. Set new empty state view to _MessageListView_:
+```kotlin
+val textView = TextView(context).apply {
+    text = "There are no messages yet"
+    setTextColor(Color.GREEN)
+}
+messageListView.setEmptyStateView(
+    view = textView,
+    layoutParams = FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.WRAP_CONTENT,
+        Gravity.CENTER
+     )
+)
+```
+
 #### Changing Messages Style
+Let's change the style of messages sent by the current user.
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 14 28 42" src="https://user-images.githubusercontent.com/17440581/108363923-bf93e900-71f5-11eb-951b-0ab57ef20aad.png">|<img width="300" alt="Screenshot 2021-02-18 at 14 28 21" src="https://user-images.githubusercontent.com/17440581/108363915-be62bc00-71f5-11eb-8fe8-8701d40dadc5.png">|
+
+In order to do that, we need to add additional attributes to _MessageListView_:
+```xml
+    <io.getstream.chat.android.ui.message.list.MessageListView
+        android:id="@+id/messageListView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="0dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@+id/messageInputView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/messagesHeaderView"
+        app:streamUiMessageBackgroundColorMine="#70AF74"
+        app:streamUiMessageBackgroundColorTheirs="#FFFFFF"
+        app:streamUiMessageTextColorMine="#FFFFFF"
+        app:streamUiMessageTextColorTheirs="#000000"
+        />
+```
 ### Creating Custom Message List View Model Factory
+_MessageLitView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _MessageListItemViewHolderFactory_. Let's say that we want to move all message bubbles to the right, make their background green, and add a signature below every message.
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 15 02 30" src="https://user-images.githubusercontent.com/17440581/108368458-c2dda380-71fa-11eb-8901-efeb71b7de25.png">|<img width="300" alt="Screenshot 2021-02-18 at 15 02 42" src="https://user-images.githubusercontent.com/17440581/108368461-c40ed080-71fa-11eb-820f-339662d2879a.png">|
 
+We are going to use _View Binding_ and _CardView_ from Material Components to simplify things:
+NOTE: We are going to override only one type of view _Plain Text_. Other types can be overridden in a similar way:
+1. Create _custom_plain_text_item.xml_ layout:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    >
 
+    <androidx.cardview.widget.CardView
+        android:id="@+id/messageTextContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#70AF74"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+
+        <TextView
+            android:id="@+id/messageTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/signatureTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#CCCCCC"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/messageTextContainer"
+        app:layout_constraintTop_toBottomOf="@id/messageTextContainer"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+2. Create custom view holder and view holder factory
+```kotlin
+class CustomMessageListItemViewHolderFactory : MessageListItemViewHolderFactory() {
+    override fun createViewHolder(
+        parentView: ViewGroup,
+        viewType: Int,
+    ): BaseMessageItemViewHolder<out MessageListItem> {
+        return if (viewType == MessageListItemViewType.PLAIN_TEXT) {
+            CustomMessagePlainTextViewHolder(parentView, listenerContainer)
+        } else {
+            super.createViewHolder(parentView, viewType)
+        }
+    }
+}
+
+class CustomMessagePlainTextViewHolder(
+    parent: ViewGroup,
+    listeners: MessageListListenerContainer,
+    val binding: CustomPlainTextItemBinding =
+        CustomPlainTextItemBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        ),
+) : BaseMessageItemViewHolder<MessageListItem.MessageItem>(binding.root) {
+
+    init {
+        // Handle clicks
+        binding.root.setOnClickListener {
+            listeners.messageClickListener.onMessageClick(data.message)
+        }
+        binding.root.setOnLongClickListener {
+            listeners.messageLongClickListener.onMessageLongClick(data.message)
+            true
+        }
+    }
+
+    override fun bindData(data: MessageListItem.MessageItem, diff: MessageListItemPayloadDiff?) {
+        binding.messageTextView.text = data.message.text
+        binding.signatureTextView.text = "Sent by ${data.message.user.name}"
+    }
+}
+```
+3. Set custom view holder factory
+```kotlin
+messageListView.setMessageViewHolderFactory(CustomMessageListItemViewHolderFactory())
+```
