@@ -13,6 +13,12 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Handling Channel Actions](#handling-channel-actions)
   * [Customizations](#customizations)
   * [Creating Custom View Model Factory](#creating-custom-view-model-factory)
+* [Chat View](#chat-view)
+  * [Creating Chat Layout](#creating-chat-layout)
+  * [Binding Chat View Models](#binding-chat-view-models)
+  * [Handling ChatActions](#handling-chat-actions)
+  * [Chat Customizations](#chat-ustomizations)
+  * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 
 ---
 
@@ -415,5 +421,11 @@ In order to achieve such effect, we need to do the following steps. We are going
 channelListView.setViewHolderFactory(CustomChannelListItemViewHolderFactory())
 ```
 
+## Chat View
+### Creating Chat Layout
+### Binding Chat View Models
+### Handling Chat Actions
+### Chat Customizations
+### Creating Custom Message List View Model Factory
 
 
