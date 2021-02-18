@@ -735,4 +735,67 @@ messageListView.setMessageViewHolderFactory(CustomMessageListItemViewHolderFacto
 ```
 
 ## Suggestion List View
+_SuggestionListView_ is a view which cooperates with _MessageInputView_ and displays available commands and mentions.
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-18 at 15 37 39" src="https://user-images.githubusercontent.com/17440581/108372657-544f1480-71ff-11eb-8027-cb191aa1a987.png">|<img width="300" alt="Screenshot 2021-02-18 at 15 36 26" src="https://user-images.githubusercontent.com/17440581/108372649-531de780-71ff-11eb-9a65-c3348659f90d.png">|
+|<img width="300" alt="Screenshot 2021-02-18 at 15 38 01" src="https://user-images.githubusercontent.com/17440581/108372659-544f1480-71ff-11eb-8c6e-aa152855b656.png">|<img width="300" alt="Screenshot 2021-02-18 at 15 37 14" src="https://user-images.githubusercontent.com/17440581/108372652-53b67e00-71ff-11eb-9657-06946a7c33d1.png">|
+
 ### Connecting Suggestion List View With Message Input View
+_SuggestionListView_ needs to be added to the layout together with _MessageInputView_. Here's an example for [Chat Layout](#creating-chat-layout):
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <io.getstream.chat.android.ui.message.list.header.MessageListHeaderView
+        android:id="@+id/messagesHeaderView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <io.getstream.chat.android.ui.message.list.MessageListView
+        android:id="@+id/messageListView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="0dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@+id/messageInputView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/messagesHeaderView"
+        />
+
+    <io.getstream.chat.android.ui.suggestion.list.SuggestionListView
+        android:id="@+id/suggestionListView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/messageInputView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <io.getstream.chat.android.ui.message.input.MessageInputView
+        android:id="@+id/messageInputView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/messageListView"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+Besides that, you need to pass _SuggestionListView_ to _MessageInputView_:
+```kotlin
+messageInputView.setSuggestionListView(suggestionListView)
+```
+
+From that point, you will be able to see either available commands by clicking on _light button_ or typing **/**,  and available mentions by typing **@**
