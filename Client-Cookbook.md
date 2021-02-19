@@ -14,6 +14,10 @@
   * [Executing calls synchronously](#executing-calls-synchronously)
 
 
+* [Querying Users](#querying-users) 
+  * [Querying Normal Users](#querying-normal-users)
+  * [Querying Banned Users](#query-banned-users)
+  * [Querying Users by Search Term](#uerying-users-by-search-term)
 * [Creating Channels](#creating-channels)
   * [Creating a Channel Using a Channel Id](#creating-a-channel-using-a-channel-id)
   * [Creating a Channel for a List of Members](#creating-a-channel-for-a-list-of-members)
@@ -233,7 +237,82 @@ viewModelScope.launch {
 
 
 
+## Querying Users
 
+#### Querying Normal Users
+
+The Query Users method allows you to search for users and see if they are online/offline. The example below shows how you can retrieve the details for 3 users in one API call:
+
+```kotlin
+// Search for users with id "john", "jack", or "jessie" 
+val request = QueryUsersRequest( 
+    filter = Filters.`in`("id", listOf("john", "jack", "jessie")), 
+    offset = 0, 
+    limit = 3, 
+) 
+ 
+client.queryUsers(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val users: List<User> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Querying Banned Users
+
+Another option is to query for banned users. This can be done with the following code snippet:
+
+```kotlin
+val request = QueryUsersRequest( 
+    filter = Filters.eq("banned", true), 
+    offset = 0, 
+    limit = 10, 
+) 
+ 
+client.queryUsers(request).enqueue { /* ... */ }
+```
+> Please be aware that this query will return users banned across the entire app, not at a channel level.
+
+You can filter and sort on the custom fields you've set for your user, the user id, and when the user was last active.
+
+The options for the `queryUser` method are `presence`, `limit`, and `offset`. If `presence` is `true` this makes sure you receive the `user.presence.changed` event when a user goes online or offline.
+
+#### Querying Users by Search Term
+
+You can autocomplete the results of your user query by username and/or ID.
+
+If you want to return all users whose username includes 'ro', you could do so with the following:
+
+```kotlin
+al request = QueryUsersRequest( 
+    filter = Filters.autocomplete("name", "ro"), 
+    offset = 0, 
+    limit = 10, 
+) 
+ 
+client.queryUsers(request).enqueue { /* ... */ }
+```
+
+This would return an array of any matching users, such as:
+
+```xml
+[ 
+    { 
+        "id": "userID", 
+        "name": "Curiosity Rover" 
+    }, 
+    { 
+        "id": "userID2", 
+        "name": "Roxy" 
+    }, 
+    { 
+        "id": "userID3", 
+        "name": "Roxanne" 
+    } 
+]
+```
 
 ## Creating Channels
 
