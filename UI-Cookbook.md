@@ -24,7 +24,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Suggestion List View](#suggestion-list-view)
   * [Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
 * [Mention List View](#mention-list-view)
-  * [Binding Mention List View With View Model](#binding-mention-list-view-with-view-model)
+  * [Binding Mention List View With View Model](#adding-mention-list-view-and-binding-with-view-model)
+  * [Handling Mention List View Actions](#handling-mention-list-view-actions)
 
 ---
 
@@ -803,4 +804,47 @@ messageInputView.setSuggestionListView(suggestionListView)
 From that point, you will be able to see either available commands by clicking on _light button_ or typing **/**,  and available mentions by typing **@**
 
 ## Mention List View
-### Binding Mention List View With View Model
+_MentionListView_ is a view that is responsible for showing previews of messages which contains current user mention.
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-19 at 10 41 34" src="https://user-images.githubusercontent.com/17440581/108487097-26b9a800-729f-11eb-9575-484c6f651102.png">|<img width="300" alt="Screenshot 2021-02-19 at 10 41 13" src="https://user-images.githubusercontent.com/17440581/108487094-25887b00-729f-11eb-9726-348ee1342242.png">|
+
+### Adding Mention List View And Binding With View Model
+Here's an example layout containing _MentionListView_:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <io.getstream.chat.android.ui.mention.list.MentionListView
+        android:id="@+id/mentionsListView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+Just like other views - _MentionListView_ comes together with a view model which is responsible for providing necessary data:
+```kotlin
+// Create view model
+val viewModel: MentionListViewModel by viewModels()
+// Bind with view
+viewModel.bindView(mentionListView, viewLifecycleOwner)
+```
+From that point, you should be able to see messages which contain current user mention.
+
+### Handling Mention List View Actions
+_MentionListView_ allows to configure common actions (e.g. click on a single item):
+```kotlin
+mentionListView.setMentionSelectedListener { message ->
+    // Handle mention click
+}
+```
+The full list of available listeners is available [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.mention.list/-mention-list-view/index.html).
