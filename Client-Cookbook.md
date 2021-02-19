@@ -54,6 +54,8 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Silent Messages](#silent-messages)
+  * [Sending a Silent Message](#sending-a-silent-message)
 * [Search](#search)
   * [Searching for Messages](#searching-for-messages)
   * [Searching for Messages with Attachments](searching-for-messages-with-attachments#)  
@@ -442,11 +444,7 @@ channelClient.deleteMessage("message-id").enqueue { result -> /* ... */ }
 
 
 
-#### Searching for Messages
 
-#### Pinning a Message
-
-#### Unpinning a Message
 
 
 
@@ -849,6 +847,26 @@ channelClient.unmute().enqueue { result ->
     } 
 }
 ```
+
+## Silent Messages
+
+Silent messages are special messages that don't increase the unread messages count nor mark a channel as unread.
+
+#### Sending a Silent Message
+
+Creating a silent message is very simple, you only need to include the `silent` field boolean field and set it to `true`.
+
+```kotlin
+val message = Message( 
+    text = "You and Jane are now matched!", 
+    user = systemUser, 
+    silent = true, 
+) 
+channelClient.sendMessage(message).enqueue { /* ... */ }
+```
+
+> Existing messages cannot be turned into a silent message or vice versa.
+> Silent messages do send push notifications
 
 ## Search
 
