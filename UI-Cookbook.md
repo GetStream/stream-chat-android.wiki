@@ -27,7 +27,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding Mention List View With View Model](#adding-mention-list-view-and-binding-with-view-model)
   * [Handling Mention List View Actions](#handling-mention-list-view-actions)
 * [Search View](#search-view)
-  * [Creating Search View Layout(#creating-search-view-layout)
+  * [Creating Search View Layout](#creating-search-view-layout)
   * [Binding Search View Components](#binding-search-view-components)
 ---
 
@@ -852,5 +852,72 @@ mentionListView.setMentionSelectedListener { message ->
 The full list of available listeners is available [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.mention.list/-mention-list-view/index.html).
 
 ## Search View
+The SDK provides two views: _SearchInputView_ and _SearchResultListView_ which can be used to search and display messages that contain specific text in all channels in which the current user is a member.
+
 ### Creating Search View Layout
+Here you can find an example layout:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FCFCFC"
+    >
+
+    <io.getstream.chat.android.ui.search.SearchInputView
+        android:id="@+id/searchInputView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <io.getstream.chat.android.ui.search.list.SearchResultListView
+        android:id="@+id/searchResultListView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchInputView"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+```
 ### Binding Search View Components
+In order to display search results, you need to bind _SearchResultListView_ with the view model and pass search query from _SearchInputView_ to the same view model:
+```kotlin
+// Get view model
+val searchViewModel: SearchViewModel by viewModels()
+
+// Pass query to view model
+searchInputView.apply {
+    setSearchStartedListener { query ->
+        // Pass query when search was preformed
+        searchViewModel.setQuery(query)
+    }
+    setDebouncedInputChangedListener { query ->
+        // You can also track debounced search input changes
+    }
+    setContinuousInputChangedListener { query ->
+        // You can also track continuous search input changes
+    }
+}
+
+// Bind search result list view with view model
+searchViewModel.bindView(searchResultView, viewLifecycleOwner)
+
+// You can also handle search result clicks 
+searchResultView.setSearchResultSelectedListener { message ->
+    // Handle search result click
+}
+```
+From that point, you should be able to conduct messages search and see result similarly to:
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-19 at 10 57 38" src="https://user-images.githubusercontent.com/17440581/108495136-b3b52f00-72a8-11eb-8771-a11e08352587.png">|<img width="300" alt="Screenshot 2021-02-19 at 10 58 04" src="https://user-images.githubusercontent.com/17440581/108495142-b4e65c00-72a8-11eb-8859-6a866508dbcb.png">|
+
