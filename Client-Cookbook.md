@@ -495,7 +495,7 @@ client.queryChannels(request).enqueue { result ->
 
 #### Deleting a Channel
 
-You can delete a Channel using the delete method. This marks the channel as deleted and hides all the content.
+You can delete a Channel using the `delete` method. This marks the channel as deleted and hides all the content.
 
 ```kotlin
 val channelClient = client.channel("messaging", "general") 
