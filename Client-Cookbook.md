@@ -17,8 +17,8 @@
   * [Paginating Channels](#paginating-channels) 
 * [Channel](#channel)
   * [Creating a Channel](#creating-a-channel)
-  * [Paginating Messages](#paginating-messages)
 
+* [Paginating Channel Messages](#paginating-channel-messages)
 * [Updating a Channel](#updating-a-channel)
 * [Changing Channel Members](#changing-channel-members)
   * [Adding Members to a Channel](#adding-members-to-a-channel)
@@ -320,10 +320,28 @@ channelClient.watch().enqueue { result ->
 }
 ```
 
-#### Paginating Messages
+
+
+
+
+
+
+
+
+## Paginating Channel Messages
+
+The channel query endpoint allows you to paginate the list of messages, watchers, and members for one channel. To make sure that you are able to retrieve a consistent list of messages, pagination does not work with simple offset/limit parameters but instead, it relies on passing the ID of the messages from the previous page.
+
+For example: say that you fetched the first 100 messages from a channel and want to lead the next 100. To do this you need to make a channel query request and pass the ID of the oldest message if you are paginating in descending order or the ID of the newest message if paginating in ascending order.
+
+Use the `id_lt` parameter to retrieve messages older than the provided ID and `id_gt` to retrieve messages newer than the provided ID.
+
+The terms `id_lt` and `id_gt` stand for ID less than and ID greater than.
+
+ID-based pagination improves performance and prevents issues related to the list of messages changing while you’re paginating. If needed, you can also use the inclusive versions of those two parameters: `id_lte` and `id_gte`.
 
 ```kotlin
-val channelClient = client.channel("messaging", "channelId") 
+val channelClient = client.channel("messaging", "general") 
 val pageSize = 10 
  
 // Request for the first page 
@@ -345,15 +363,11 @@ channelClient.query(request).enqueue { result ->
         // Handle result.error() 
     } 
 }
-
 ```
 
+For members and watchers, we use limit and offset parameters.
 
-
-
-
-
-
+> The maximum number of messages that can be retrieved at once from the API is 300.
 
 ## Updating a Channel
 
