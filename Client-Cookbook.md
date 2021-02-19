@@ -18,6 +18,8 @@
 * [Channel](#channel)
   * [Creating a Channel](#creating-a-channel)
   * [Paginating Messages](#paginating-messages)
+
+* [Updating a Channel](#updating-a-channel)
 * [Changing Channel Members](#changing-channel-members)
   * [Adding Members to a Channel](#adding-members-to-a-channel)
   * [Removing Members from a Channel](#removing-members-from-a-channel)
@@ -344,7 +346,18 @@ channelClient.query(request).enqueue { result ->
     } 
 }
 
-#### Updating a Channel
+```
+
+
+
+
+
+
+
+
+## Updating a Channel
+
+The `updateChannel` function updates all of the channel data. <b>Any data that is present on the channel and not included in a full update will be deleted.</b>
 
 ```kotlin
 val channelClient = client.channel("messaging", "general") 
