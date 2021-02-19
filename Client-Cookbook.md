@@ -84,7 +84,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Moderation Tools](#moderation-tools)
   * [Flagging a Message](#flagging-a-message)
   * [Muting a User](#muting-a-user)
-  * [Banning a User](#banning-auser)
+  * [Banning a User](#banning-a-user)
   * [Retreiving Banned Users](#retreiving-banned-users)
   * [Shadow Banning a User](#shadow-banning-a-user)
 * [User Presence](#user-presence)
