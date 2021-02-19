@@ -16,7 +16,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Guest Users](#guest-users)
   * [Anonymous Users](#anonymous-users)
 * [Querying Users](#querying-users) 
-  * [Querying Normal Users](#querying-normal-users)
+  * [Querying Regular Users](#querying-regular-users)
   * [Querying Banned Users](#query-banned-users)
   * [Querying Users by Search Term](#uerying-users-by-search-term)
 * [Creating Channels](#creating-channels)
@@ -317,7 +317,7 @@ When you connect to chat using anonymously you receive a special user back with 
 
 ## Querying Users
 
-#### Querying Normal Users
+#### Querying Regular Users
 
 The Query Users method allows you to search for users and see if they are online/offline. The example below shows how you can retrieve the details for 3 users in one API call:
 
