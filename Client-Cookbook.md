@@ -31,12 +31,6 @@
   * [Searching for Messages](#searching-for-messages)
   * [Pinning a Message](#pinning-a-message)
   * [Unpinning a Message](#unpinning-a-message)
-* [Reactions](#reactions)
-  * [Sending a Reaction](#sending-a-reaction)
-  * [Replacing a Reaction](#replacing-a-reaction) 
-  * [Deleting a Reaction](#deleting-a-reaction)
-  * [Paginating Reactions](#paginating-reactions)
-  * [Sending a Clap Reaction](#sending-a-clap-reaction)
 * [Invites](#invites)
   * [Inviting a User](#inviting-a-user)
   * [Accepting an Invite](#accepting-an-invite)
@@ -50,6 +44,12 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Reactions](#reactions)
+  * [Sending a Reaction](#sending-a-reaction)
+  * [Replacing a Reaction](#replacing-a-reaction) 
+  * [Deleting a Reaction](#deleting-a-reaction)
+  * [Paginating Reactions](#paginating-reactions)
+  * [Sending a Clap Reaction](#sending-a-clap-reaction)
 * [Thread and Replies](#thread-and-replies)
   * [Creating a Thread](#creating-a-thread)
   * [Retrieving Thread Messages](#retrieving-thread-messages)
@@ -450,100 +450,6 @@ channelClient.deleteMessage("message-id").enqueue { result -> /* ... */ }
 
 
 
-## Reactions
-
-Stream Chat has built-in support for user Reactions. Common examples are likes, comments, loves, etc.
-
-#### Sending a Reaction
-
-```kotlin
-val channelClient = client.channel("messaging", "general") 
- 
-val reaction = Reaction( 
-    messageId = "message-id", 
-    type = "like", 
-    score = 1
-) 
-channelClient.sendReaction(reaction).enqueue { result -> 
-    if (result.isSuccess) { 
-        val sentReaction: Reaction = result.data() 
-    } else { 
-        // Handle result.error() 
-    } 
-} 
-```
-
-#### Replacing a Reaction
-
-Add reaction 'like' and replace all other reactions of this user by it:
-
-```kotlin
-channelClient.sendReaction(reaction, enforceUnique = true).enqueue { result -> 
-    if (result.isSuccess) { 
-        val sentReaction = result.data() 
-    } else { 
-        // Handle result.error() 
-    } 
-}
-```
-
-#### Deleting a Reaction
-
-```kotlin
-channelClient.deleteReaction( 
-    messageId = "message-id", 
-    reactionType = "like", 
-).enqueue { result -> 
-    if (result.isSuccess) { 
-        val message = result.data() 
-    } else { 
-        // Handle result.error() 
-    } 
-}
-```
-
-#### Paginating Reactions
-
-Messages returned by the APIs automatically include the 10 most recent reactions. You can also retrieve more reactions and paginate using the following logic:
-
-```kotlin
-// Get the first 10 reactions 
-channelClient.getReactions( 
-    messageId = "message-id", 
-    offset = 0, 
-    limit = 10, 
-).enqueue { result -> 
-    if (result.isSuccess) { 
-        val reactions: List<Reaction> = result.data() 
-    } else { 
-        // Handle result.error() 
-    } 
-} 
- 
-// Get the second 10 reactions 
-channelClient.getReactions( 
-    messageId = "message-id", 
-    offset = 10, 
-    limit = 10, 
-).enqueue { /* ... */ } 
- 
-// Get 10 reactions after particular reaction 
-channelClient.getReactions( 
-    messageId = "message-id", 
-    firstReactionId = "reaction-id", 
-    limit = 10, 
-).enqueue { /* ... */ }
-```
-
-#### Sending a Clap Reaction
-
-You can use the Reactions API to build something similar to Medium's clap reactions. If you are not familiar with this, Medium allows you to clap articles more than once and shows the sum of all claps from all users.
-
-```kotlin
-val reaction = Reaction(messageId = "message-id", type = "clap", score = 5) 
-channelClient.sendReaction(reaction).enqueue { /* ... */ }
-```
-
 ## Invites
 
 Stream Chat provides the ability to invite users to a channel via the channel method with the invites array. Upon invitation, the end-user will receive a notification that they were invited to the specified channel.
@@ -773,6 +679,101 @@ channelClient.unmute().enqueue { result ->
         // Handle result.error() 
     } 
 }
+```
+
+
+## Reactions
+
+Stream Chat has built-in support for user Reactions. Common examples are likes, comments, loves, etc.
+
+#### Sending a Reaction
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+ 
+val reaction = Reaction( 
+    messageId = "message-id", 
+    type = "like", 
+    score = 1
+) 
+channelClient.sendReaction(reaction).enqueue { result -> 
+    if (result.isSuccess) { 
+        val sentReaction: Reaction = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+```
+
+#### Replacing a Reaction
+
+Add reaction 'like' and replace all other reactions of this user by it:
+
+```kotlin
+channelClient.sendReaction(reaction, enforceUnique = true).enqueue { result -> 
+    if (result.isSuccess) { 
+        val sentReaction = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Deleting a Reaction
+
+```kotlin
+channelClient.deleteReaction( 
+    messageId = "message-id", 
+    reactionType = "like", 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val message = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Paginating Reactions
+
+Messages returned by the APIs automatically include the 10 most recent reactions. You can also retrieve more reactions and paginate using the following logic:
+
+```kotlin
+// Get the first 10 reactions 
+channelClient.getReactions( 
+    messageId = "message-id", 
+    offset = 0, 
+    limit = 10, 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val reactions: List<Reaction> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+// Get the second 10 reactions 
+channelClient.getReactions( 
+    messageId = "message-id", 
+    offset = 10, 
+    limit = 10, 
+).enqueue { /* ... */ } 
+ 
+// Get 10 reactions after particular reaction 
+channelClient.getReactions( 
+    messageId = "message-id", 
+    firstReactionId = "reaction-id", 
+    limit = 10, 
+).enqueue { /* ... */ }
+```
+
+#### Sending a Clap Reaction
+
+You can use the Reactions API to build something similar to Medium's clap reactions. If you are not familiar with this, Medium allows you to clap articles more than once and shows the sum of all claps from all users.
+
+```kotlin
+val reaction = Reaction(messageId = "message-id", type = "clap", score = 5) 
+channelClient.sendReaction(reaction).enqueue { /* ... */ }
 ```
 
 ## Thread and Replies
