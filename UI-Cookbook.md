@@ -805,7 +805,7 @@ Besides that, you need to pass _SuggestionListView_ to _MessageInputView_:
 messageInputView.setSuggestionListView(suggestionListView)
 ```
 
-From that point, you will be able to see either available commands (by clicking on _light button_ or typing **/**),  and available mentions (by typing **@**).
+From that point, you will be able to see either available commands (by clicking on _light button_ or typing **/**), and available mentions (by typing **@**).
 
 ## Mention List View
 _MentionListView_ is a view that is responsible for showing previews of messages which contains current user mention.
