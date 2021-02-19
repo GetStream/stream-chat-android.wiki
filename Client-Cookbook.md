@@ -31,6 +31,10 @@
   * [Searching for Messages](#searching-for-messages)
   * [Pinning a Message](#pinning-a-message)
   * [Unpinning a Message](#unpinning-a-message)
+* [Thread and Replies](#thread-and-replies)
+  * [Creating a Thread](#creating-a-thread)
+  * [Retrieving Thread Messages](#retrieving-thread-messages)
+  * [Quoting a Message](#quoting-a-message)
 * [Reactions](#reactions)
   * [Sending a Reaction](#sending-a-reaction)
   * [Replacing a Reaction](#replacing-a-reaction) 
@@ -50,6 +54,9 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Typing Indicators](#typing-indicators)
+  * [Sending Typing Events](#sending-typing-events)
+  * [Observing Typing Events](#observing-typing-events)
 * [Events](#events)
   * [Listening for Channel Events](#listening-for-channel-events)
   * [Listening for Client Events](#listening-for-client-events)
@@ -416,36 +423,91 @@ You can delete a message by calling `deleteMessage` and including a message with
 channelClient.deleteMessage("message-id").enqueue { result -> /* ... */ }
 ```
 
-#### Sending a Reaction
 
-You can send a reaction to a message by calling `sendReaction`:
 
-```kotlin
-val channelClient = client.channel("messaging", "channel-id") 
- 
-// Add reaction 'like' with a custom field 
-val reaction = Reaction( 
-    messageId = "message-id", 
-    type = "like", 
-    score = 1
-) 
-channelClient.sendReaction(reaction).enqueue { result -> /* ... */ }
-
-// Add reaction 'like' and replace all other reactions of this user by it 
-channelClient.sendReaction(reaction, enforceUnique = true).enqueue { result -> /* ... */ }
-```
-
-#### Removing a Reaction
-
-#### Starting a Thread
-
-#### Paginating Thread Replies
 
 #### Searching for Messages
 
 #### Pinning a Message
 
 #### Unpinning a Message
+
+
+
+## Thread and Replies
+
+Threads can be very helpful to keep the conversation organized and reduce noise. 
+
+#### Creating a Thread
+
+To create a thread you simply send a message with a `parent_id`. Have a look at the example below:
+
+```kotlin
+val message = Message( 
+    text = "Hello there!", 
+    parentId = parentMessage.id, 
+) 
+ 
+// Send the message to the channel 
+channelClient.sendMessage(message).enqueue { result -> 
+    if (result.isSuccess) { 
+        val sentMessage = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+> If you specify show_in_channel, the message will be visible both in a thread of replies as well as the main channel.
+
+#### Retrieving Thread Messages
+
+When you read a channel you do not receive messages inside threads. The parent message includes the count of replies which it is usually what apps show as the link to the thread screen. Reading a thread and paginating its messages works in a very similar way as paginating a channel.
+
+```
+// Retrieve the first 20 messages inside the thread 
+client.getReplies(parentMessage.id, limit = 20).enqueue { result -> 
+    if (result.isSuccess) { 
+        val replies: List<Message> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+// Retrieve the 20 more messages before the message with id "42" 
+client.getRepliesMore( 
+    messageId = parentMessage.id, 
+    firstId = "42", 
+    limit = 20, 
+).enqueue { /* ... */ }
+```
+
+#### Quoting a Message
+
+Instead of replying in a thread, it's also possible to quote a message. Quoting a message doesn't result in the creation of a thread; the message is quoted inline.
+
+To quote a message, simply provide the `quoted_message_id` field when sending a message:
+
+```kotlin
+val message = Message( 
+    text = "This message quotes another message!", 
+    replyMessageId = originalMessage.id, 
+) 
+channelClient.sendMessage(message).enqueue { /* ... */ }
+```
+
+Based on the provided `quoted_message_id`, the `quoted_message` field is automatically enriched when querying channels with messages. Example response:
+
+```xml
+{ 
+    "id": "message_with_quoted_message", 
+    "text": "This is the first message that quotes another message", 
+    "quoted_message_id": "first_message_id", 
+    "quoted_message": {  
+        "id": "first_message_id",  
+        "text": "The initial message" 
+    } 
+}
+```
 
 ## Reactions
 
@@ -771,6 +833,48 @@ channelClient.unmute().enqueue { result ->
     } 
 }
 ```
+
+## Typing Indicators
+
+You will need to take care of four things:
+1. Send an event `typing.start` when the user starts typing
+2. Send an event `typing.stop` after the user stopped typing
+3. Handle the two events and use them to toggle the typing indicator UI
+4. Use `parent_id` field of the event to indicate that typing is happening in a thread
+
+#### Sending Typing Events
+
+```kotlin
+// Sends a typing.start event at most once every two seconds 
+channelClient.keystroke().enqueue() 
+ 
+// Sends a typing.start event for a particular thread 
+channelClient.keystroke(parentId = "threadId").enqueue() 
+ 
+// Sends the typing.stop event 
+channelClient.stopTyping().enqueue()
+```
+
+When sending events on user input, you should make sure to follow some best-practices to avoid bugs.
+
+1. Only send `typing.start` when the user starts typing
+2. Send `typing.stop` after a few seconds since the last keystroke
+
+#### Observing Typing Events
+
+```kotlin
+// Add typing start event handling 
+channelClient.subscribeFor<TypingStartEvent> { typingStartEvent -> 
+    // Handle event 
+} 
+ 
+// Add typing stop event handling 
+channelClient.subscribeFor<TypingStopEvent> { typingStopEvent -> 
+    // Handle event 
+}
+```
+
+> Because clients might fail at sending `typing.stop` event all Chat clients periodically prune the list of typing users.
 
 ## Events
 
