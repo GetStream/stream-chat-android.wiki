@@ -388,20 +388,9 @@ channelClient.removeMembers("tommaso").enqueue { result ->
 }
 ```
 
-
-
-
-
-
-
-
-
-
-
-
 ## Invites
 
-Stream Chat provides the ability to invite users to a channel via the channel method with the invites array. Upon invitation, the end-user will receive a notification that they were invited to the specified channel.
+Stream Chat provides the ability to invite users to a channel via the `channel` method with the `invites` array. Upon invitation, the end-user will receive a notification that they were invited to the specified channel.
 
 #### Inviting a User
 
@@ -425,7 +414,7 @@ channelClient.create(data).enqueue { result ->
 
 #### Accepting an Invite
 
-In order to accept an invite, you must use call the acceptInvite method. The acceptInvite method accepts and object with an optional message property. Please see below for an example of how to call `acceptInvite`:
+In order to accept an invite, you must use call the `acceptInvite` method. The `acceptInvite` method accepts and object with an optional message property. Please see below for an example of how to call `acceptInvite`:
 
 ```kotlin
 channelClient.acceptInvite( 
