@@ -23,6 +23,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
 * [Suggestion List View](#suggestion-list-view)
   * [Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
+* [Mention List View](#mention-list-view)
+  * [Binding Mention List View With View Model](#binding-mention-list-view-with-view-model)
 
 ---
 
@@ -799,3 +801,6 @@ messageInputView.setSuggestionListView(suggestionListView)
 ```
 
 From that point, you will be able to see either available commands by clicking on _light button_ or typing **/**,  and available mentions by typing **@**
+
+## Mention List View
+### Binding Mention List View With View Model
