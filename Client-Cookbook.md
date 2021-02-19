@@ -76,7 +76,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Sending a Silent Message](#sending-a-silent-message)
 * [Search](#search)
   * [Searching for Messages](#searching-for-messages)
-  * [Searching for Messages with Attachments](searching-for-messages-with-attachments#)  
+  * [Searching for Messages with Attachments](#searching-for-messages-with-attachments)  
 * [Pinned Messages](#pinned-messages)
   * [Pinning a Message](#pinning-a-message)
   * [Retrieving Pinned Messages](#retrieving-pinned-messages)
