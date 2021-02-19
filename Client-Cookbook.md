@@ -12,9 +12,9 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Executing calls synchronously](#executing-calls-synchronously)
   * [Executing calls asynchronously](#executing-calls-asynchronously)
 * [User Types](#user-types)
-  * [Regular Users](#regular-users)
-  * [Guest Users](#guest-users)
-  * [Anonymous Users](#anonymous-users)
+  * [Connecting with a Regular User](#connecting-with-a-regular-user)
+  * [Connecting with a Guest User](#connecting-with-a-guest-user)
+  * [Connecting with an Anonymous User](#connecting-with-an-anonymous-user)
 * [Querying Users](#querying-users) 
   * [Querying Regular Users](#querying-regular-users)
   * [Querying Banned Users](#query-banned-users)
@@ -235,7 +235,7 @@ viewModelScope.launch {
 
 ## User Types
 
-#### Regular Users
+#### Connecting with a Regular User
 
 ```kotlin
 val user = User( 
@@ -268,8 +268,7 @@ val tokenProvider = object : TokenProvider {
 client.connectUser(user, tokenProvider).enqueue { /* ... */ }
 ```
 
-
-#### Guest Users  
+#### Connecting with a Guest User
 
 Guest sessions can be created client-side and do not require any server-side authentication. Support and livestreams are common use cases for guest users because often you want a visitor to be able to use chat on your application without (or before) they have a regular user account.
 
@@ -283,7 +282,7 @@ Guest users have a limited set of permissions. You can create a guest user sessi
 client.connectGuestUser(userId = "bender", username = "Bender").enqueue { /*... */ }
 ```
 
-#### Anonymous Users
+#### Connecting with an Anonymous User
 
 If a user is not logged in, you can call the `connectAnonymousUser` method. While you’re anonymous, you can’t do much, but for the `livestream` channel type, you’re still allowed to read the chat conversation.
 
