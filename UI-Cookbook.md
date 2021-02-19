@@ -638,7 +638,7 @@ In order to do that, we need to add additional attributes to _MessageListView_:
         />
 ```
 ### Creating Custom Message List View Model Factory
-_MessageLitView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _MessageListItemViewHolderFactory_. Let's say that we want to move all message bubbles to the right, make their background green, and add a signature below every message.
+_MessageListView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _MessageListItemViewHolderFactory_. Let's say that we want to move all message bubbles to the right, make their background green, and add a signature below every message.
 | Light Mode | Dark Mode |
 | --- | --- |
 |<img width="300" alt="Screenshot 2021-02-18 at 15 02 30" src="https://user-images.githubusercontent.com/17440581/108368458-c2dda380-71fa-11eb-8901-efeb71b7de25.png">|<img width="300" alt="Screenshot 2021-02-18 at 15 02 42" src="https://user-images.githubusercontent.com/17440581/108368461-c40ed080-71fa-11eb-820f-339662d2879a.png">|
