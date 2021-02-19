@@ -583,6 +583,7 @@ Let's slightly change the chat view by hiding the user avatar in the header and 
 | Light Mode | Dark Mode |
 | --- | --- |
 |<img width="300" alt="Screenshot 2021-02-18 at 14 22 49" src="https://user-images.githubusercontent.com/17440581/108363318-10571200-71f5-11eb-8c39-b593cd5c3fe8.png">|<img width="300" alt="Screenshot 2021-02-18 at 14 23 07" src="https://user-images.githubusercontent.com/17440581/108363322-11883f00-71f5-11eb-8600-8a18f73f63d7.png">|
+
 We need to do following step to achieve that:
 1. Modify _MessageListHeaderView_ layout:
 ```xml
