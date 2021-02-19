@@ -32,6 +32,7 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Querying Members](#querying-members)
 * [Slow Mode](#slow-mode)
   * [Enabling Slow Mode](#enabling-slow-mode)
   * [Retrieving Cooldown Value](#retrieving-cooldown-value)
@@ -568,7 +569,7 @@ The list of muted channels and their expiration time is returned when the user c
 
 ```kotlin 
 // get list of muted channels when user is connected 
-client.setUser(user, token, object : InitConnectionListener() { 
+client.connectUser(user, "user-token", object : InitConnectionListener() { 
     override fun onSuccess(data: ConnectionData) { 
         val user = data.user 
         // mutes contains the list of channel mutes 
@@ -590,7 +591,7 @@ client
 
 > Messages added to muted channels do not increase the unread messages count.
 
-Muted channels can be filtered or excluded by using the muted in your query channels filter.
+Muted channels can be filtered or excluded by using the `muted` in your query channels filter.
 
 ```kotlin
 // Filter for all channels excluding muted ones 
@@ -627,6 +628,63 @@ channelClient.unmute().enqueue { result ->
         // Handle result.error() 
     } 
 }
+```
+
+## Querying Members
+
+Sometimes channels will have many hundreds (or thousands) of members and it is important to be able to access ID's and information on all of these members. The `queryMembers` endpoint queries the channel members and allows the user to paginate through a full list of users in channels with very large member counts. The endpoint supports filtering on numerous criteria to efficiently return member information.
+
+> The members are sorted by created_at in ascending order.
+
+> Stream Chat does not run MongoDB on the backend, only a subset of the query options are available.
+
+Here’s some example of how you can query the list of members:
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+ 
+val offset = 0 // Use this value for pagination 
+val limit = 10 
+val sort = QuerySort<Member>() 
+ 
+// Channel members can be queried with various filters 
+// 1. Create the filter, e.g query members by user name 
+val filterByName = Filters.eq("name", "tommaso") 
+// 2. Call queryMembers with that filter 
+channelClient.queryMembers(offset, limit, filterByName, sort).enqueue { result -> 
+    if (result.isSuccess) { 
+        val members: List<Member> = result.data() 
+    } else { 
+        Log.e(TAG, String.format("There was an error %s", result.error()), result.error().cause) 
+    } 
+} 
+ 
+// Here are some other commons filters you can use: 
+ 
+// Autocomplete members by user name (names containing "tom") 
+val filterByAutoCompleteName = Filters.autocomplete("name", "tom") 
+ 
+// Query member by id 
+val filterById = Filters.eq("id", "tommaso") 
+ 
+// Query multiple members by id 
+val filterByIds = Filters.`in`("id", listOf("tommaso", "thierry")) 
+ 
+// Query channel moderators 
+val filterByModerator = Filters.eq("is_moderator", true) 
+ 
+// Query for banned members in channel 
+val filterByBannedMembers = Filters.eq("banned", true) 
+ 
+// Query members with pending invites 
+val filterByPendingInvite = Filters.eq("invite", "pending") 
+ 
+// Query all the members 
+val filterByNone = FilterObject() 
+ 
+// Results can also be orderd with the QuerySort param 
+// For example, this will order results by member creation time, descending 
+val createdAtDescendingSort = QuerySort<Member>().desc("created_at")
 ```
 
 ## Slow Mode
