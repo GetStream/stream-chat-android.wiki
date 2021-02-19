@@ -18,19 +18,7 @@
 * [Channel](#channel)
   * [Creating a Channel](#creating-a-channel)
   * [Paginating Messages](#paginating-messages)
-* [Message List](#message-list)
-  * [Sending a Message](#sending-a-message)
-  * [Sending a Message with Attachment](#sending-a-message-with-attachment)
-  * [Getting a Message](#getting-a-message)
-  * [Updating a Message](#updating-a-message)
-  * [Deleting a Message](#deleting-a-message)
-  * [Sending a Reaction](#sending-a-reaction)
-  * [Removing a Reaction](#removing-a-reaction)
-  * [Starting a Thread](#starting-a-thread)
-  * [Paginating Thread Replies](#paginating-thread-replies)
-  * [Searching for Messages](#searching-for-messages)
-  * [Pinning a Message](#pinning-a-message)
-  * [Unpinning a Message](#unpinning-a-message)
+  
 * [Invites](#invites)
   * [Inviting a User](#inviting-a-user)
   * [Accepting an Invite](#accepting-an-invite)
@@ -44,6 +32,13 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+
+* [Messages](#messages)
+  * [Sending a Message](#sending-a-message)
+  * [Sending a Message with Attachment](#sending-a-message-with-attachment)
+  * [Getting a Message](#getting-a-message)
+  * [Updating a Message](#updating-a-message)
+  * [Deleting a Message](#deleting-a-message)  
 * [File Uploads](#file-uploads)
   * [Uploading an Image](#uploading-an-image)
   * [Uploading a File](#uploading-a-file)
@@ -390,60 +385,7 @@ channelClient.removeMembers("tommaso").enqueue { result ->
 }
 ```
 
-## Message List
 
-#### Sending a Message
-
-You can send a simple message using the `sendMessage` call: 
-
-```kotlin
-val channelClient = client.channel("messaging", "channel-id") 
-val message = Message(text = "Sample message") 
-channelClient.sendMessage(message).enqueue { result -> /* ... */ }
-```
-
-#### Sending a Message with Attachment
-
-You can send a message with an attachment using the `sendMessage` call: 
-
-```kotlin 
-val message = Message( 
-    text = "Sample message", 
-    attachments = mutableListOf(
-        Attachment( 
-            type = "image", 
-            imageUrl = "https://bit.ly/2K74TaG", 
-            thumbUrl = "https://bit.ly/2Uumxti"
-        ) 
-    )
-) 
-channelClient.sendMessage(message).enqueue { result -> /* ... */ }
-```
-
-#### Getting a Message
-
-You can get a single message by its ID using the `getMessage` call:
-
-```kotlin
-channelClient.getMessage("message-id").enqueue { result -> /* ... */ }
-```
-
-#### Updating a Message
-
-You can edit a message by calling `updateMessage` and including a message with an ID:
-
-```kotlin
-message.text = "my updated text" 
-channelClient.updateMessage(message).enqueue { result -> /* ... */ }
-```
-
-#### Deleting a Message
-
-You can delete a message by calling `deleteMessage` and including a message with an ID:
-
-```kotlin
-channelClient.deleteMessage("message-id").enqueue { result -> /* ... */ }
-```
 
 
 
@@ -679,6 +621,96 @@ client.queryChannels(QueryChannelsRequest(
 channelClient.unmute().enqueue { result -> 
     if (result.isSuccess) { 
         // Channel is unmuted 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+## Messages
+
+#### Sending a Message
+
+You can send a simple message using the `sendMessage` call: 
+
+```kotlin
+val channelClient = client.channel("messaging", "general") 
+val message = Message( text = "Sample message text" ) 
+ 
+channelClient.sendMessage(message).enqueue { result -> 
+    if (result.isSuccess) { 
+        val sentMessage: Message = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Sending a Message with Attachment
+
+You can send a message with an attachment using the `sendMessage` call: 
+
+```kotlin 
+// Create an image attachment 
+val attachment = Attachment( 
+    type = "image", 
+    imageUrl = "https://bit.ly/2K74TaG", 
+    thumbUrl = "https://bit.ly/2Uumxti", 
+    extraData = mutableMapOf("myCustomField" to 123), 
+) 
+ 
+// Create a message with the attachment and a user mention 
+val message = Message( 
+    text = "@Josh I told them I was pesca-pescatarian. Which is one who eats solely fish who eat other fish.", 
+    attachments = mutableListOf(attachment), 
+    mentionedUsersIds = mutableListOf("josh-id"), 
+    extraData = mutableMapOf("anotherCustomField" to 234), 
+) 
+ 
+// Send the message to the channel 
+channelClient.sendMessage(message).enqueue { /* ... */ }
+```
+
+#### Getting a Message
+
+You can get a single message by its ID using the `getMessage` call:
+
+```kotlin
+channelClient.getMessage("message-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        val message = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Updating a Message
+
+You can edit a message by calling `updateMessage` and including a message with an ID:
+
+```kotlin
+// Update some field of the message 
+message.text = "my updated text" 
+ 
+// Send the message to the channel 
+channelClient.updateMessage(message).enqueue { result -> 
+    if (result.isSuccess) { 
+        val updatedMessage = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Deleting a Message
+
+You can delete a message by calling `deleteMessage` and including a message with an ID:
+
+```kotlin
+channelClient.deleteMessage("message-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        val deletedMessage = result.data() 
     } else { 
         // Handle result.error() 
     } 
