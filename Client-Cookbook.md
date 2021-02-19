@@ -12,9 +12,11 @@
 * [Calling SDK methods](#calling-sdk-methods)
   * [Executing calls asynchronously](#executing-calls-asynchronously)
   * [Executing calls synchronously](#executing-calls-synchronously)
-* [Channel](#channel)
-  * [Creating a Channel](#creating-a-channel)
 
+
+* [Creating Channels](#creating-channels)
+  * [Creating a Channel Using a Channel Id](#creating-a-channel-using-a-channel-id)
+  * [Creating a Channel for a List of Members](#creating-a-channel-for-a-list-of-members)
 * [Watching a Channel](#watching-a-channel)
   * [Watching a Channel and Receiving Events](#watching-a-channel-and-receiving-events)
   * [Stop Receiving Channel Events](#stop-receiving-channel-events)
@@ -225,40 +227,51 @@ viewModelScope.launch {
 
 
 
-## Channel
 
-#### Creating a Channel
 
-The example below shows how to set up a channel:
+
+
+
+
+
+
+## Creating Channels
+
+Both channel `channel.query` and `channel.watch` methods ensure that a channel exists and create one otherwise. If all you need is to ensure that a channel exists, you can use `channel.create`. 
+
+#### Creating a Channel Using a Channel Id
 
 ```kotlin
-val channelClient = client.channel(channelType = "messaging", channelId = "travel") 
+val channelClient = client.channel(channelType = "messaging", channelId = "general") 
  
-val extraData = mutableMapOf<String, Any>( 
-    "name" to "Awesome channel about traveling" 
-) 
- 
-// Creating a channel with the low level client 
-channelClient.create(extraData).enqueue { result -> 
+channelClient.create().enqueue { result -> 
     if (result.isSuccess) { 
-        val channel: Channel = result.data() 
-        // Use channel by calling methods on channelClient 
+        val newChannel: Channel = result.data() 
     } else { 
         // Handle result.error() 
     } 
-} 
+}
 ```
+#### Creating a Channel for a List of Members
 
+Channels can be used to conversations between users. In most cases, you want conversations to be unique and make sure that a group of users have only a channel.
 
+You can achieve this by leaving the channel ID empty and provide channel type and members. When you do so, the API will ensure that only one channel for the members you specified exists (the order of the members does not matter).
 
+> You cannot add/remove members for channels created this way.
 
-
-
-
-
-
-
-
+```kotlin
+client.createChannel( 
+    channelType = "messaging", 
+    members = listOf("thierry", "tomasso") 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val channel = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
 
 ## Watching a Channel
 
