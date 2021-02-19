@@ -26,7 +26,9 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Mention List View](#mention-list-view)
   * [Binding Mention List View With View Model](#adding-mention-list-view-and-binding-with-view-model)
   * [Handling Mention List View Actions](#handling-mention-list-view-actions)
-
+* [Search View](#search-view)
+  * [Creating Search View Layout(#creating-search-view-layout)
+  * [Binding Search View Components](#binding-search-view-components)
 ---
 
 Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-android/issues) and suggest a new topic!
@@ -848,3 +850,7 @@ mentionListView.setMentionSelectedListener { message ->
 }
 ```
 The full list of available listeners is available [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.mention.list/-mention-list-view/index.html).
+
+## Search View
+### Creating Search View Layout
+### Binding Search View Components
