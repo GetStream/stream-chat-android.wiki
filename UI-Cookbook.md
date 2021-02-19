@@ -29,6 +29,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Search View](#search-view)
   * [Creating Search View Layout](#creating-search-view-layout)
   * [Binding Search View Components](#binding-search-view-components)
+* [Attachment Gallery](#attachment-gallery)
+  * [Navigating To Attachment Gallery](#navigating-to-attachment-gallery)
 ---
 
 Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-android/issues) and suggest a new topic!
@@ -136,7 +138,7 @@ This is how default channel list should look like:
 | --- | --- |
 |<img width="300" alt="Screenshot 2021-02-18 at 09 24 21" src="https://user-images.githubusercontent.com/17440581/108333708-877aaf00-71d1-11eb-9998-1a68e1b8fe63.png">|<img width="300" alt="Screenshot 2021-02-18 at 09 23 59" src="https://user-images.githubusercontent.com/17440581/108333703-85b0eb80-71d1-11eb-8fb0-551dd5065587.png">|
 
-From that point, _ChannelListHeaderView_ will be able to display the current user avatar as well as online status, while _ChannelListView_ will display different channels view states, as well as channel's pagination, which will be handled automatically.
+From that point, _ChannelListHeaderView_ will be able to display the current user avatar as well as online status, while _ChannelListView_ will display different channels view states, as well as the channel's pagination, which will be handled automatically.
 _ChannelListViewModelFactory_ allows customizing _filter_ and _sort_ options. You can find more about possible options [here](https://getstream.io/chat/docs/android/query_channels/?language=java#common-filters-by-use-case).
 
 ### Handling Channel Actions
@@ -920,4 +922,46 @@ From that point, you should be able to conduct messages search and see result si
 | Light Mode | Dark Mode |
 | --- | --- |
 |<img width="300" alt="Screenshot 2021-02-19 at 10 57 38" src="https://user-images.githubusercontent.com/17440581/108495136-b3b52f00-72a8-11eb-8771-a11e08352587.png">|<img width="300" alt="Screenshot 2021-02-19 at 10 58 04" src="https://user-images.githubusercontent.com/17440581/108495142-b4e65c00-72a8-11eb-8859-6a866508dbcb.png">|
+
+## Attachment Gallery
+_AttachmentGalleryActivity_ is an _Activity_ used to display attachments that the users have sent in the chat. It is an image gallery where users can see the pictures, share, download, and use a menu to navigate through the pictures.
+| Light Mode | Dark Mode |
+| --- | --- |
+|<img width="300" alt="Screenshot 2021-02-19 at 12 05 50" src="https://user-images.githubusercontent.com/17440581/108498641-73a47b00-72ad-11eb-8f77-ea46db699efa.png">|<img width="300" alt="Screenshot 2021-02-19 at 12 05 06" src="https://user-images.githubusercontent.com/17440581/108498634-70a98a80-72ad-11eb-822d-9e8ab6043a48.png">|
+|<img width="300" alt="Screenshot 2021-02-19 at 12 06 03" src="https://user-images.githubusercontent.com/17440581/108498642-743d1180-72ad-11eb-8882-8d25c5621141.png">|<img width="300" alt="Screenshot 2021-02-19 at 12 05 21" src="https://user-images.githubusercontent.com/17440581/108498640-72734e00-72ad-11eb-9eaa-8586cab9652c.png">|
+
+
+
+### Navigating To Attachment Gallery
+By default, the Attachment Gallery is opened when a user clicks on an attachment in _MessageListView_. In that case, all actions mentioned above have a default implementation, which can be changed by overriding _MessageListView_'s handlers.
+You can also navigate to _AttachmentGalleryActivity_ but in that case, you will need to implement all available actions:
+```kotlin
+// Create Attachment Gallery Destination
+val destination = AttachmentGalleryDestination(
+    requireContext(),
+    attachmentReplyOptionHandler = { resultItem ->
+        // Handle reply
+    },
+    attachmentShowInChatOptionHandler = { resultItem ->
+        // Handle show image in chat
+    },
+    attachmentDownloadOptionHandler = { resultItem ->
+        // Handle download image
+    },
+    attachmentDeleteOptionClickHandler = { resultItem ->
+        // Handle delete image
+    },
+)
+
+// Register destination with the ActivityResultRegistry
+activity?.activityResultRegistry?.let { registry ->
+    destination.register(registry)
+}
+
+// Set the data to display
+destination.setData(attachmentGalleryItems = listOf(), attachmentIndex = 0)
+
+// Fire the navigation request
+ChatUI.instance().navigator.navigate(destination)
+```
 
