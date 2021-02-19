@@ -54,6 +54,10 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Pinned Messages](#pinned-messages)
+  * [Pinning a Message](#pinning-a-message)
+  * [Retrieving Pinned Messages](#retrieving-pinned-messages)
+  * [Searching for Pinned Messages](#searching-for-pinned-messages)
 * [Moderation Tools](#moderation-tools)
   * [Flagging a Message](#flagging-a-message)
   * [Muting a User](#muting-a-user)
@@ -843,12 +847,74 @@ channelClient.unmute().enqueue { result ->
 }
 ```
 
-* [Moderation Tools](#moderation-tools)
-  * [Flagging a Message](#flagging-a-message)
-  * [Muting a User](#muting-a-user)
-  * [Banning a User](#banning-auser)
-  * [Shadow Banning a User](#shadow-banning-a-user)
+## Pinned Messages  
 
+Pinned messages allow users to highlight important messages, make announcements, or temporarily promote content. Pinning a message is, by default, restricted to certain user roles, but this is flexible. Each channel can have multiple pinned messages and these can be created or updated with or without an expiration.
+
+#### Pinning a Message
+
+An existing message can be updated to be pinned or unpinned by using the `channel.pinMessage` and `channel.unpinMessage` methods. Or a new message can be pinned when it is sent by setting the pinned and `pin_expires` fields when using `channel.sendMessage`.
+
+```kotlin
+// Create pinned message 
+val pinExpirationDate = Calendar.getInstance().apply { set(2077, 1, 1) }.time 
+val message = Message( 
+    text = "Hey punk", 
+    pinned = true, 
+    pinExpires = pinExpirationDate 
+) 
+ 
+channelClient.sendMessage(message).enqueue { /* ... */ } 
+ 
+// Unpin message 
+channelClient.unpinMessage(message).enqueue { /* ... */ } 
+ 
+// Pin message for 120 seconds 
+channelClient.pinMessage(message, timeout = 120).enqueue { /* ... */ } 
+ 
+// Change message expiration to 2077 
+channelClient.pinMessage(message, expirationDate = pinExpirationDate).enqueue { /* ... */ } 
+ 
+// Remove expiration date from pinned message 
+channelClient.pinMessage(message, expirationDate = null).enqueue { /* ... */ }
+```
+
+> To pin the message user has to have `PinMessage` permission.
+
+#### Retrieving Pinned Messages
+
+You can easily retrieve the last 10 pinned messages from the `channel.pinned_messages` field:
+
+```kotlin
+channelClient.query(QueryChannelRequest()).enqueue { result -> 
+    if (result.isSuccess) { 
+        val pinnedMessages: List<Message> = result.data().pinnedMessages 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Searching for Pinned Messages
+
+Stream Chat also provides search filter in case if you need to display more than 10 pinned messages in specific channel.
+
+```kotlin 
+val request = SearchMessagesRequest( 
+    offset = 0, 
+    limit = 30, 
+    channelFilter = Filters.`in`("cid", "channelType:channelId"), 
+    messageFilter = Filters.eq("pinned", true) 
+) 
+ 
+client.searchMessages(request).enqueue { result -> 
+    if (result.isSuccess) { 
+        val pinnedMessages = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
 
 ## Moderation Tools
 
