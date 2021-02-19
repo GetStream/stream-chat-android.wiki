@@ -54,9 +54,15 @@
   * [Muting a Channel](#muting-a-channel)
   * [Retrieving Muted Channels](#retrieving-muted-channels)
   * [Unmuting a Channel](#unmuting-a-channel)
+* [Moderation Tools](#moderation-tools)
+  * [Flagging a Message](#flagging-a-message)
+  * [Muting a User](#muting-a-user)
+  * [Banning a User](#banning-auser)
+  * [Retreiving Banned Users](#retreiving-banned-users)
+  * [Shadow Banning a User](#shadow-banning-a-user)
 * [User Presence](#user-presence)
   * [Marking a User Invisible](#marking-a-user-invisible)
-  * [Listening to User Presence Changes](#listening-to-user-presence-changes)
+  * [Listening to User Presence Changes](#listening-to-user-presence-changes)  
 * [Typing Indicators](#typing-indicators)
   * [Sending Typing Events](#sending-typing-events)
   * [Observing Typing Events](#observing-typing-events)
@@ -837,6 +843,156 @@ channelClient.unmute().enqueue { result ->
 }
 ```
 
+* [Moderation Tools](#moderation-tools)
+  * [Flagging a Message](#flagging-a-message)
+  * [Muting a User](#muting-a-user)
+  * [Banning a User](#banning-auser)
+  * [Shadow Banning a User](#shadow-banning-a-user)
+
+
+## Moderation Tools
+
+#### Flagging a Message
+
+Any user is allowed to flag a message.
+
+```kotlin
+client.flagMessage("message-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // Message was flagged 
+        val flag: Flag = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+client.flagUser("user-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // User was flagged 
+        val flag: Flag = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Muting a User
+
+Any user is allowed to mute another user. Mutes are stored at user level and returned with the rest of the user information when connectUser is called. A user will be be muted until the user is unmuted or the mute is expired.
+
+```kotlin 
+client.muteUser("user-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // User was muted 
+        val mute: Mute = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+client.unmuteUser("user-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // User was unmuted 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+After muting a user messages will still be delivered via web-socket. Implementing business logic such as hiding messages from muted users or display them differently is left to the developer to implement.
+
+> Messages from muted users are not delivered via push (APN/Firebase)
+
+#### Banning a User
+
+Users can be banned from an app entirely or from a channel. When a user is banned, it will not be allowed to post messages until the ban is removed or expired but it will be able to connect to Chat and to channels as before.
+
+In most cases only admins or moderators are allowed to ban other users from a channel.
+
+> Banning a user from all channels can only be done using server-side auth.
+
+```kotlin
+// Ban user for 60 minutes from a channel 
+channelClient.banUser(targetId = "user-id", reason = "Bad words", timeout = 60).enqueue { result -> 
+    if (result.isSuccess) { 
+        // User was banned 
+    } else { 
+        // Handle result.error() 
+    } 
+} 
+ 
+channelClient.unBanUser(targetId = "user-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // User was unbanned 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Retreiving Banned Users
+
+You can list banned users from the API directly using the user search endpoint or the member search endpoint. You use the first to get the list of users banned from all channels and the second to list users that are banned from a specific channel. Both endpoints support additional query parameters as well as pagination, you can find the full information on the specific doc sections.
+
+```kotlin
+// retrieve the list of banned users 
+client.queryUsers( 
+    QueryUsersRequest( 
+        filter = Filters.eq("banned", true), 
+        offset = 0, 
+        limit = 10, 
+    ) 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+       val users: List<User> = result.data() 
+   } else { 
+       // Handle result.error() 
+   } 
+} 
+ 
+// query for banned members in channel 
+channelClient.queryMembers( 
+    offset = 0, 
+    limit = 10, 
+    filter = Filters.eq("banned", true), 
+    sort = QuerySort(), 
+    members = emptyList() 
+).enqueue { result -> 
+    if (result.isSuccess) { 
+        val members: List<Member> = result.data() 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+#### Shadow Banning a User
+
+Users can be shadow banned from an app entirely or from a channel. When a user is shadow banned, it will still be allowed to post messages, but any message sent during, will have `shadowed: true` field. However, this will be invisible from the author of the message.
+
+> It's up to the client-side implementation to hide or otherwise handle these messages appropriately.
+
+```kotlin
+// Shadow ban user for 60 minutes from a channel 
+channelClient.shadowBanUser(targetId = "user-id", reason = "Bad words", timeout = 60).enqueue { result -> 
+     if (result.isSuccess) { 
+         // User was shadow banned 
+     } else { 
+         // Handle result.error() 
+     } 
+} 
+ 
+channelClient.removeShadowBan("user-id").enqueue { result -> 
+    if (result.isSuccess) { 
+        // Shadow ban was removed 
+    } else { 
+        // Handle result.error() 
+    } 
+}
+```
+
+Administrators can view shadow banned user status in `queryChannels()`, `queryMembers()` and `queryUsers()`.
+
 ## User Presence
 
 User presence allows you to show when a user was last active and if they are online right now. Whenever you read a user the data will look like this:
@@ -979,7 +1135,7 @@ channelClient.subscribeFor<TypingStopEvent> { typingStopEvent ->
 
 #### Listening for Channel Events
 
-As soon as you call watch on a Channel or `queryChannels` you’ll start to listen to these events. You can hook into specific events:
+As soon as you call `watch` on a Channel or `queryChannels` you’ll start to listen to these events. You can hook into specific events:
 
 ```kotlin
 val channelClient = client.channel("messaging", "channelId") 
@@ -992,6 +1148,7 @@ val disposable: Disposable = channelClient.subscribeFor<NewMessageEvent> { newMe
 // Dispose when you want to stop receiving events 
 disposable.dispose()
 ```
+
 You can also listen to all events at once:
 
 ```kotlin
