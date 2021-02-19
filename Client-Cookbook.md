@@ -1,10 +1,9 @@
 
-> This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary to the provided solutions.
-
-**Chat Client or LLC (low-level client)** is a low-level client for making API calls and receiving chat events. This library integrates directly with Stream Chat APIs and does not include state handling or UI. This library supports both Kotlin and Java usage, but we strongly recommend using Kotlin.
+This cheat sheet provides additional information to the official [StreamChat SDK documentation](https://getstream.io/chat/docs/android/?language=kotlin) on our website. You can find here more detailed information, richer code snippets, and commentary on the provided solutions.
 
 ## Summary
 
+* [Overview](#overview)
 * [Setup](#setup)
   * [Adding Dependencies](#adding-dependencies)
   * [Initializing SDK](#initializing-sdk)
@@ -110,6 +109,10 @@ Didn't find what you were looking for? Open an [issue in our repo](https://githu
 
 ---
 
+## Overview
+
+**Chat Client or LLC (low-level client)** is a low-level client for making API calls and receiving chat events. This library integrates directly with Stream Chat APIs and does not include state handling or UI. This library supports both Kotlin and Java usage, but we strongly recommend using Kotlin.
+
 ## Setup
 
 #### Adding Dependencies
@@ -195,7 +198,7 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
 
 ## Calling SDK methods
 
-Most SDK methods return `Call` object, which is basically a pending operation waiting to be ran.
+Most SDK methods return `Call` object, which is a pending operation waiting for execution.
 
 #### Executing calls synchronously
 
@@ -230,7 +233,7 @@ viewModelScope.launch {
 }
 ```
 
-## User TYpes
+## User Types
 
 #### Regular Users
 
@@ -268,7 +271,7 @@ client.connectUser(user, tokenProvider).enqueue { /* ... */ }
 
 #### Guest Users  
 
-Guest sessions can be created client-side and do not require any server-side authentication. Support and livestreams are common use cases for guests users because really often you want a visitor to be able to use chat on your application without (or before) they have a regular user account.
+Guest sessions can be created client-side and do not require any server-side authentication. Support and livestreams are common use cases for guest users because often you want a visitor to be able to use chat on your application without (or before) they have a regular user account.
 
 Guest users are not available to application using multi-tenancy (teams).
 
@@ -524,7 +527,7 @@ channelClient.query(request).enqueue { result ->
 
 #### Listening to Watching Events
 
-A user already watching the channel can listen to users starting and stopping watching the channel with the realtime events:
+A user already watching the channel can listen to users starting and stopping watching the channel with the real-time events:
 
 ```kotlin
 // Start watching channel 
@@ -637,7 +640,7 @@ client.queryChannels(nextRequest).enqueue { result ->
 
 ## Paginating Channel Messages
 
-The channel query endpoint allows you to paginate the list of messages, watchers, and members for one channel. To make sure that you are able to retrieve a consistent list of messages, pagination does not work with simple offset/limit parameters but instead, it relies on passing the ID of the messages from the previous page.
+The channel query endpoint allows you to paginate the list of messages, watchers, and members for one channel. To make sure that you can retrieve a consistent list of messages, pagination does not work with simple offset/limit parameters but instead, it relies on passing the ID of the messages from the previous page.
 
 For example: say that you fetched the first 100 messages from a channel and want to lead the next 100. To do this you need to make a channel query request and pass the ID of the oldest message if you are paginating in descending order or the ID of the newest message if paginating in ascending order.
 
@@ -1422,7 +1425,7 @@ channelClient.sendMessage(message).enqueue { /* ... */ }
 
 ## Search
 
-Message search is built-in to the chat API. You can enable and/or disable the search indexing on a per channel type. 
+Message search is built-in to the chat API. You can enable and/or disable the search indexing on a per-channel type. 
 
 #### Searching for Messages
 
@@ -1516,7 +1519,7 @@ channelClient.query(QueryChannelRequest()).enqueue { result ->
 
 #### Searching for Pinned Messages
 
-Stream Chat also provides search filter in case if you need to display more than 10 pinned messages in specific channel.
+Stream Chat also provides a search filter in case if you need to display more than 10 pinned messages in a specific channel.
 
 ```kotlin 
 val request = SearchMessagesRequest( 
@@ -1563,7 +1566,7 @@ client.flagUser("user-id").enqueue { result ->
 
 #### Muting a User
 
-Any user is allowed to mute another user. Mutes are stored at user level and returned with the rest of the user information when connectUser is called. A user will be be muted until the user is unmuted or the mute is expired.
+Any user is allowed to mute another user. Mutes are stored at the user level and returned with the rest of the user information when connectUser is called. A user will be muted until the user is unmuted or the mute is expired.
 
 ```kotlin 
 client.muteUser("user-id").enqueue { result -> 
@@ -1592,7 +1595,7 @@ After muting a user messages will still be delivered via web-socket. Implementin
 
 Users can be banned from an app entirely or from a channel. When a user is banned, it will not be allowed to post messages until the ban is removed or expired but it will be able to connect to Chat and to channels as before.
 
-In most cases only admins or moderators are allowed to ban other users from a channel.
+In most cases, only admins or moderators are allowed to ban other users from a channel.
 
 > Banning a user from all channels can only be done using server-side auth.
 
@@ -1653,7 +1656,7 @@ channelClient.queryMembers(
 
 #### Shadow Banning a User
 
-Users can be shadow banned from an app entirely or from a channel. When a user is shadow banned, it will still be allowed to post messages, but any message sent during, will have `shadowed: true` field. However, this will be invisible from the author of the message.
+Users can be shadow banned from an app entirely or from a channel. When a user is shadow banned, it will still be allowed to post messages, but any message sent during, will have `shadowed: true` field. However, this will be invisible to the author of the message.
 
 > It's up to the client-side implementation to hide or otherwise handle these messages appropriately.
 
