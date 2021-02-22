@@ -1,9 +1,12 @@
 # [[Home]]
 
-## Cookbooks
+# Client
+- [Cookbook](https://github.com/GetStream/stream-chat-android/wiki/Client-Cookbook)
+- [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-client/index.html)
 
-- [Client](https://github.com/GetStream/stream-chat-android/wiki/Client-Cookbook)
-- [UI Components](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
+# UI Components
+- [Cookbook](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
+- [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html)
 
 ## Migration guides
 
