@@ -137,7 +137,6 @@ client.subscribeFor(
     new Class[]{NewMessageEvent.class},
     (ChatEvent event) -> {
         /* ... */
-        return Unit.INSTANCE;
     });
 ```
 
@@ -179,7 +178,6 @@ client.events()
         .first()
         .subscribe((ChatEvent event) -> {
             /* ... */
-            return Unit.INSTANCE;
         })
 ```
 
@@ -198,6 +196,5 @@ client.subscribeForSingle<ConnectedEvent> { event: ConnectedEvent
 client.subscribeForSingle(ConnectedEvent.class,
     (ConnectedEvent event) -> {
         /* ... */
-        return Unit.INSTANCE;
     });
 ```
