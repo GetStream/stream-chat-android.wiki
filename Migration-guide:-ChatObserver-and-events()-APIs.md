@@ -178,6 +178,7 @@ client.events()
         .first()
         .subscribe((ChatEvent event) -> {
             /* ... */
+            return Unit.INSTANCE;
         })
 ```
 
