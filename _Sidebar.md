@@ -8,6 +8,6 @@
 - [Cookbook](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
 - [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html)
 
-## Migration guides
+# Migration guides
 
 - [`ChatObserver` and `events()` APIs](https://github.com/GetStream/stream-chat-android/wiki/Migration-guide:-ChatObserver-and-events()-APIs)
