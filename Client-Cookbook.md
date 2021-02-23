@@ -11,6 +11,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
 * [Calling SDK methods](#calling-sdk-methods)
   * [Running calls synchronously](#running-calls-synchronously)
   * [Running calls asynchronously](#running-calls-asynchronously)
+  * [Error handling](#error-handling)
 * [User Types](#user-types)
   * [Connecting with a Regular User](#connecting-with-a-regular-user)
   * [Connecting with a Guest User](#connecting-with-a-guest-user)
@@ -232,6 +233,30 @@ viewModelScope.launch {
     val messageResult = channelClient.sendMessage(message).await()
 }
 ```
+
+#### Error handling
+
+Actions defined in a `Call` return [`Result`](https://getstream.github.io/stream-chat-android/stream-chat-android-core/stream-chat-android-core/io.getstream.chat.android.client.utils/-result/) objects. These contain either the result of a successful operation or the error that caused the operation to fail.
+
+You can check whether a `Result` is successful or an error:
+
+```kotlin
+// Exactly one of these will be true for each Result
+result.isSuccess
+result.isError
+```
+
+If the result was successful, you can get the contained data with `data()`. Otherwise, you can read `error()` and handle it appropriately.
+
+```kotlin
+if (result.isSuccess) {
+    // Use result.data()
+} else {
+    // Handle result.error()
+}
+```
+
+Calling `data()` on a failed `Result` or calling `error()` on a successful `Result` will throw an `IllegalStateException`.
 
 ## User Types
 
