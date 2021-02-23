@@ -9,8 +9,8 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Initializing SDK](#initializing-sdk)
   * [Connecting User](#connecting-user)
 * [Calling SDK methods](#calling-sdk-methods)
-  * [Executing calls synchronously](#executing-calls-synchronously)
-  * [Executing calls asynchronously](#executing-calls-asynchronously)
+  * [Running calls synchronously](#running-calls-synchronously)
+  * [Running calls asynchronously](#running-calls-asynchronously)
 * [User Types](#user-types)
   * [Connecting with a Regular User](#connecting-with-a-regular-user)
   * [Connecting with a Guest User](#connecting-with-a-guest-user)
@@ -198,38 +198,38 @@ ChatClient.instance().connectUser(user = user, token = "userToken")
 
 ## Calling SDK methods
 
-Most SDK methods return `Call` object, which is a pending operation waiting for execution.
+Most SDK methods return a [`Call`](https://getstream.github.io/stream-chat-android/stream-chat-android-core/stream-chat-android-core/io.getstream.chat.android.client.call/-call/) object, which is a pending operation waiting to be executed.
 
-#### Executing calls synchronously
+#### Running calls synchronously
 
-You can execute a `Call` synchronously, in a blocking way, using the `execute` method:
+You can run a `Call` synchronously, in a blocking way, using the `execute` method:
 
 ```kotlin
 // Only call this from a background thread
-val result = client.queryChannels().execute()
+val messageResult = channelClient.sendMessage(message).execute()
 ```
 
-#### Executing calls asynchronously
+#### Running calls asynchronously
 
-You can execute a `Call` asynchronously, on a background thread, using `enqueue` method 
+You can run a `Call` asynchronously, on a background thread, using the `enqueue` method. The callback passed to `enqueue` will be called on the UI thread.
 
 ```kotlin
 // Safe to call from the main thread
-client.queryChannels(request).enqueue(result -> {
-    if (result.isSuccess()) {
-        List<Channel> channels = result.data();
+channelClient.sendMessage(message).enqueue { result: Result<Message> ->
+    if (result.isSuccess) {
+        val sentMessage = result.data()
     } else {
         // Handle result.error()
     }
-});
+}
 ```
 
-If you are using Kotlin Coroutines, you can await the result of `Call` in a suspending way:
+If you are using Kotlin coroutines, you can also `await()` the result of a `Call` in a suspending way:
 
 ```kotlin
 viewModelScope.launch {
     // Safe to call from any CoroutineContext
-    val channelControllerResult = client.queryChannels(request).await()
+    val messageResult = channelClient.sendMessage(message).await()
 }
 ```
 
@@ -246,7 +246,7 @@ val user = User(
     ), 
 ) 
  
-// You can setup a user token in two ways: 
+// You can set up a user token in two ways: 
  
 // 1. Setup the current user with a JWT token 
 val token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiZmFuY3ktbW9kZS0wIn0.rSnrWOv8EbsiYzJlvVwqwCgATZ1Magj_fZl-bZyCHKI" 
