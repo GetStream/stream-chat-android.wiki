@@ -1,9 +1,3 @@
----
-
-⚠️ This Wiki contains WIP documentation for the new version of Android Stream Chat SDK. ⚠️
-
----
-
 # `Client` Documentation
 
 A library for making API calls and receiving chat events
