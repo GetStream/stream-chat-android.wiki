@@ -50,7 +50,7 @@ val client = ChatClient.Builder(apiKey = "apiKey", appContext = applicationConte
     .logLevel(ChatLogLevel.ALL)
     .build()
 
-val domain = ChatDomain.Builder(client = client, appContext = applicationContext)
+val domain = ChatDomain.Builder(applicationContext, client)
     .offlineEnabled()
     .build()
 
