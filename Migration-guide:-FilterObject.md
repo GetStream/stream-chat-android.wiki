@@ -1,6 +1,7 @@
 The class `FilterObject` has been moved to a new package and refactored using a sealed class that represents all the different supported filters by Stream.
 
 If you were creating filters by using the class `Filters`, you will only need to update the import line:
+
 Remove
 ```
 import io.getstream.chat.android.client.utils.FilterObject
