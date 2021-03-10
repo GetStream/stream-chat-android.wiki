@@ -12,7 +12,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding View Models](#binding-view-models)
   * [Handling Channel Actions](#handling-channel-actions)
   * [Customizations](#customizations)
-  * [Creating Custom View Model Factory](#creating-custom-view-model-factory)
+  * [Creating Custom View Holder Factory](#creating-custom-view-holder-factory)
 * [Chat View](#chat-view)
   * [Creating Chat Layout](#creating-chat-layout)
   * [Binding Chat View Models](#binding-chat-view-models)
@@ -20,7 +20,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Chat Customizations](#chat-customizations)
     * [Changing Components](#changing-components)
     * [Changing Messages Style](#changing-messages-style)
-  * [Creating Custom Message List View Model Factory](#creating-custom-message-list-view-model-factory)
+  * [Creating Custom Message List View Holder Factory](#creating-custom-message-list-view-holder-factory)
 * [Suggestion List View](#suggestion-list-view)
   * [Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
 * [Mention List View](#mention-list-view)
@@ -324,7 +324,7 @@ val loadingView = LayoutInflater.from(context).inflate(R.layout.channel_list_loa
 channelListView.setLoadingView(loadingView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 ```
 
-### Creating Custom View Model Factory
+### Creating Custom View Holder Factory
 _ChannelListView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _ChannelListItemViewHolderFactory_. Let's make an example that displays the channel's photo, name, and member count:
 
 <img width="300" alt="Screenshot 2021-02-18 at 12 07 30" src="https://user-images.githubusercontent.com/17440581/108349150-f0b6ee00-71e2-11eb-9422-aab8434cbcd7.png">
@@ -638,7 +638,7 @@ In order to do that, we need to add additional attributes to _MessageListView_:
         app:streamUiMessageTextColorTheirs="#000000"
         />
 ```
-### Creating Custom Message List View Model Factory
+### Creating Custom Message List View Holder Factory
 _MessageListView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _MessageListItemViewHolderFactory_. Let's say that we want to move all message bubbles to the right, make their background green, and add a signature below every message.
 | Light Mode | Dark Mode |
 | --- | --- |
