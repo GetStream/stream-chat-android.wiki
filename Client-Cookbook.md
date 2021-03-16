@@ -86,7 +86,8 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Flagging a Message](#flagging-a-message)
   * [Muting a User](#muting-a-user)
   * [Banning a User](#banning-a-user)
-  * [Retreiving Banned Users](#retreiving-banned-users)
+  * [Retrieving Banned Users](#retrieving-banned-users)
+  * [Retrieving Banned Users From Specific Channels](#retrieving-banned-users-from-specific-channels)
   * [Shadow Banning a User](#shadow-banning-a-user)
 * [User Presence](#user-presence)
   * [Marking a User Invisible](#marking-a-user-invisible)
@@ -1642,7 +1643,7 @@ channelClient.unBanUser(targetId = "user-id").enqueue { result ->
 }
 ```
 
-#### Retreiving Banned Users
+#### Retrieving Banned Users
 
 You can list banned users from the API directly using the user search endpoint or the member search endpoint. You use the first to get the list of users banned from all channels and the second to list users that are banned from a specific channel. Both endpoints support additional query parameters as well as pagination, you can find the full information on the specific doc sections.
 
@@ -1675,6 +1676,49 @@ channelClient.queryMembers(
     } else { 
         // Handle result.error() 
     } 
+}
+```
+
+#### Retrieving Banned Users From Specific Channels
+You can list banned users from a specific channel using the query banned users endpoint which allows you to get paginated results:
+
+```kotlin
+// Get the bans for channel livestream:123 in descending order
+channelClient.queryBannedUsers(
+    sort = QuerySort.desc(BannedUsersSort::createdAt),
+).enqueue { result ->
+    if (result.isSuccess) {
+        val bannedUsers: List<BannedUser> = result.data()
+    } else {
+        // Handle result.error()
+   }
+}
+
+// Get the page of bans which where created before or equal date for the same channel
+client.queryBannedUsers(
+    filter = Filters.eq("channel_cid", "livestream:123"),
+    sort = QuerySort.desc(BannedUsersSort::createdAt),
+    createdAtBeforeOrEqual = Date(),
+).enqueue { result ->
+    if (result.isSuccess) {
+        val bannedUsers: List<BannedUser> = result.data()
+    } else {
+        // Handle result.error()
+    }
+}
+```
+You can also use `in` filter to query banned users from multiple channels:
+```kotlin
+client.queryBannedUsers(
+    filter = Filters.`in`("channel_cid", listOf("livestream:123", "livestream:456")),
+    sort = QuerySort.desc(BannedUsersSort::createdAt),
+    createdAtBeforeOrEqual = Date(),
+).enqueue { result ->
+    if (result.isSuccess) {
+        val bannedUsers: List<BannedUser> = result.data()
+    } else {
+        // Handle result.error()
+    }
 }
 ```
 
