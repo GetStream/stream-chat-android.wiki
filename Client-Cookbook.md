@@ -2064,7 +2064,7 @@ we get:
 
 ![example2 1](https://user-images.githubusercontent.com/10619102/113180284-f0b8fd80-9226-11eb-8e91-6b90adbe5075.jpeg)
 
-And different configurations can be used to achieve the desired appearance of `MessageListView`. If you don't have the need to change this View appearance at runtime, XML should be enough, but if you need to able to customise it at runtime, than you can use `MessageInputViewStyle` as described in the next section. 
+And different configurations can be used to achieve the desired appearance of `MessageListView`. If you don't have the need to change this View appearance at runtime, XML should be enough. But if you need to able to customise it at runtime, then you can use `MessageInputViewStyle` as described in the next section. 
 
 #### Configuring using `MessageInputViewStyle`
 Many views in this SDK can be configured by changing the configuration class inside [TransformStyle](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/kotlin/io/getstream/chat/android/ui/TransformStyle.kt). 
