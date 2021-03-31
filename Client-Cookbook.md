@@ -2040,3 +2040,29 @@ One example of configuration:
 
 Will create this version of the MessageInputView:
 
+![example1 1](https://user-images.githubusercontent.com/10619102/113179964-915aed80-9226-11eb-8060-c6179ee5d3f4.jpeg)
+
+With a different configuration...
+```
+<io.getstream.chat.android.ui.message.input.MessageInputView
+    android:id="@+id/messageInputView"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/messageListView"
+    app:streamUiMessageInputEditTextBackgroundDrawable="@drawable/stream_ui_shape_edit_text_rounded"
+    app:streamUiMessageInputTextStyle="italic"
+    android:background="@color/stream_ui_black"
+    app:streamUiMessageInputDividerBackgroundDrawable="@drawable/stream_ui_divider_green"
+    app:streamUiMessageInputTextColor="@color/stream_ui_white"
+    />
+```
+
+we get:
+
+![example2 1](https://user-images.githubusercontent.com/10619102/113180284-f0b8fd80-9226-11eb-8e91-6b90adbe5075.jpeg)
+
+And different configurations can be used to achieve the desired appearance of `MessageListView`. If you don't have the need to change this View appearance at runtime, XML should be enough, but if you need to able to customise it at runtime, than you can use `MessageInputViewStyle` as descripbed in the next section. 
+
