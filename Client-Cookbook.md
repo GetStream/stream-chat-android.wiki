@@ -104,7 +104,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Enabling logs](#enabling-logs)
   * [Intercepting logs](#intercepting-logs)
   * [Finding logs](#finding-logs)
-* [UI customisation](#UI customisation)
+* [UI customisation](#UI-customisation)
 
 ---
 
