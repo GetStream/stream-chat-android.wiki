@@ -2018,3 +2018,7 @@ Here's a set of useful tags for debugging network communication:
 
 ## UI customisation
 ### MessageInputView
+MessageInputView can be customised with two ways: Using XML and programatically. 
+
+#### XML
+Many attributes from this view can be configured, like changing its colour, the border and the colour of the message input, fonts, components visibility... The whole list can be found [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_input_view.xml):
