@@ -104,6 +104,7 @@ This cheat sheet provides additional information to the official [StreamChat SDK
   * [Enabling logs](#enabling-logs)
   * [Intercepting logs](#intercepting-logs)
   * [Finding logs](#finding-logs)
+* [UI customisation](#logging)
 
 ---
 
@@ -2013,3 +2014,5 @@ Here's a set of useful tags for debugging network communication:
 - `Chat:Http`
 - `Chat:Events`
 - `Chat:SocketService`
+
+## UI customisation
