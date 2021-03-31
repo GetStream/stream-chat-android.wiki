@@ -2066,3 +2066,4 @@ we get:
 
 And different configurations can be used to achieve the desired appearance of `MessageListView`. If you don't have the need to change this View appearance at runtime, XML should be enough, but if you need to able to customise it at runtime, than you can use `MessageInputViewStyle` as described in the next section. 
 
+#### Configuring using `MessageInputViewStyle`
