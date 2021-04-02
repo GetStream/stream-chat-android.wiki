@@ -176,8 +176,33 @@ channelListView.setUserClickListener { user ->
 The full list of available listeners is available [here (ChannelListHeaderView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list.header/-channel-list-header-view/index.html) and [here (ChannelListView)](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html).
 
 ### Customizations
-Both views give a possibility to configure its components either by code and attributes. You can find the full list of available methods [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html) and the list of attributes [here](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_header_view.xml) and [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_view.xml).
+Both views give a possibility to configure its components either by code and attributes. You can find the full list of available methods [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html) the list of attributes [here](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_header_view.xml) and [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_view.xml).
+In addition, _ChannelListView_ allows changing its style programmatically. You can find a list of supported properties [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view-style/index.html).
 #### Changing Channel List View Style
+Let's make an example and modify _ChannelListViewStyle_ programmatically. We want to change the title text appearance, some default icons, and colors, and disable some options:
+
+<img width="324" alt="Screenshot 2021-04-02 at 11 21 50" src="https://user-images.githubusercontent.com/17440581/113402656-a4e09280-93a5-11eb-859c-6445043fdf9f.png">
+
+In order to achieve such effect we need to provide custom _TransformStyle.channelListStyleTransformer_:
+```kotlin
+TransformStyle.channelListStyleTransformer = StyleTransformer { defaultStyle ->
+    defaultStyle.copy(
+        optionsEnabled = false,
+        foregroundLayoutColor = Color.LTGRAY,
+        indicatorReadIcon = ContextCompat.getDrawable(requireContext(), R.drawable.stream_ui_ic_clock)!!,
+        channelTitleText = TextStyle(
+            color = Color.WHITE,
+            size = resources.getDimensionPixelSize(R.dimen.stream_ui_text_large),
+        ),
+        lastMessageText = TextStyle(
+            size = resources.getDimensionPixelSize(R.dimen.stream_ui_text_small),
+        ),
+        unreadMessageCounterBackgroundColor = Color.BLUE,
+    )
+}
+```
+NOTE: The transformer should be set before the view is rendered to make sure that the new style was applied.
+
 #### Changing Channel List View Components
 Let's make an example and create a custom layout in which _ChannelListHeaderView_ won't contain _ActionButton_ and _ChannelListView_ will have a custom loading view with a shimmer effect:
 
