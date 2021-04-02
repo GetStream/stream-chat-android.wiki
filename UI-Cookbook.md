@@ -28,7 +28,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Mention List View](#mention-list-view)
   * [Binding Mention List View With View Model](#adding-mention-list-view-and-binding-with-view-model)
   * [Handling Mention List View Actions](#handling-mention-list-view-actions)
-
+  * [UI Customisation](#ui-customisation)
 * [Search View](#search-view)
   * [Creating Search View Layout](#creating-search-view-layout)
   * [Binding Search View Components](#binding-search-view-components)
