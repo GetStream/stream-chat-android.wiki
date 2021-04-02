@@ -964,39 +964,37 @@ TextStyle textStyleGeneric = new TextStyle(
 Drawable genericDrawable =
         ContextCompat.getDrawable(getContext(), R.drawable.stream_ui_ic_command);
 
-        TransformStyle.INSTANCE.setMessageInputStyleTransformer(
-        viewStyle ->
-        new MessageInputViewStyle(
-        true,
-        genericDrawable,
-        true,
-        genericDrawable,
-        requireContext().getResources().getDimension(R.dimen.stream_ui_text_medium),
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        textStyleGeneric,
-        true,
-        true,
-        true,
-        genericDrawable,
-        genericDrawable,
-        true,
-        true,
-        textStyleGeneric,
-        textStyleGeneric,
-        textStyleGeneric,
-        true,
-        textStyleGeneric,
-        textStyleGeneric,
-        genericDrawable,
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        genericDrawable,
-        genericDrawable,
-        20,
-        genericDrawable
+        TransformStyle.INSTANCE.setMessageInputStyleTransformer(viewStyle ->
+            new MessageInputViewStyle(
+            true,
+            genericDrawable,
+            true,
+            genericDrawable,
+            requireContext().getResources().getDimension(R.dimen.stream_ui_text_medium),
+            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
+            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
+            textStyleGeneric,
+            true,
+            true,
+            true,
+            genericDrawable,
+            genericDrawable,
+            true,
+            true,
+            textStyleGeneric,
+            textStyleGeneric,
+            textStyleGeneric,
+            true,
+            textStyleGeneric,
+            textStyleGeneric,
+            genericDrawable,
+            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
+            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
+            genericDrawable,
+            genericDrawable,
+            20,
+            genericDrawable
         )
-
 );
 ```
 
