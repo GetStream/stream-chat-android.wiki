@@ -12,6 +12,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding View Models](#binding-view-models)
   * [Handling Channel Actions](#handling-channel-actions)
   * [Customizations](#customizations)
+    * [Changing Channel List View Style](#changing-channel-list-view-style)
+    * [Changing Channel List View Components](#changing-channel-list-view-components)
   * [Creating Custom View Holder Factory](#creating-custom-view-holder-factory)
 * [Chat View](#chat-view)
   * [Creating Chat Layout](#creating-chat-layout)
@@ -175,6 +177,8 @@ The full list of available listeners is available [here (ChannelListHeaderView)]
 
 ### Customizations
 Both views give a possibility to configure its components either by code and attributes. You can find the full list of available methods [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.channel.list/-channel-list-view/index.html) and the list of attributes [here](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_header_view.xml) and [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_channel_list_view.xml).
+#### Changing Channel List View Style
+#### Changing Channel List View Components
 Let's make an example and create a custom layout in which _ChannelListHeaderView_ won't contain _ActionButton_ and _ChannelListView_ will have a custom loading view with a shimmer effect:
 
 | Light Mode | Dark Mode |
