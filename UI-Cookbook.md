@@ -2,7 +2,7 @@
 This cookbook provides additional information on how to use `UI SDK`.
 Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it contains more advanced code snippets with explanations
 
-#### Summary
+#### Summaryc
 
 * [Setup](#setup)
   * [Initialize SDK](#initialize-sdk)
@@ -181,7 +181,9 @@ In addition, _ChannelListView_ allows changing its style programmatically. You c
 #### Changing Channel List View Style
 Let's make an example and modify _ChannelListViewStyle_ programmatically. We want to change the title text appearance, some default icons, and colors, and disable some options:
 
-<img width="324" alt="Screenshot 2021-04-02 at 11 21 50" src="https://user-images.githubusercontent.com/17440581/113402656-a4e09280-93a5-11eb-859c-6445043fdf9f.png">
+| Before | After |
+| --- | --- |
+|<img width="325" alt="Screenshot 2021-04-02 at 11 28 10" src="https://user-images.githubusercontent.com/17440581/113403216-92b32400-93a6-11eb-83ef-666f25d4bcea.png">|<img width="325" alt="Screenshot 2021-04-02 at 11 21 50" src="https://user-images.githubusercontent.com/17440581/113402656-a4e09280-93a5-11eb-859c-6445043fdf9f.png">|
 
 In order to achieve such effect we need to provide custom _TransformStyle.channelListStyleTransformer_:
 ```kotlin
