@@ -34,6 +34,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding Search View Components](#binding-search-view-components)
 * [Attachment Gallery](#attachment-gallery)
   * [Navigating To Attachment Gallery](#navigating-to-attachment-gallery)
+* [Global Customization](global-customization)
+  * [Global View Style Customization](#global-view-style-customization)
 ---
 
 Didn't find what you were looking for? Open an [issue in our repo](https://github.com/GetStream/stream-chat-android/issues) and suggest a new topic!
@@ -1110,3 +1112,63 @@ destination.setData(attachmentGalleryItems = listOf(), attachmentIndex = 0)
 ChatUI.instance().navigator.navigate(destination)
 ```
 
+## Global Customization
+
+The SDK provides two entry points for global customization: 
+- The [ChatUI](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/kotlin/io/getstream/chat/android/ui/ChatUI.kt) class to override such things as fonts, url signing logic, etc.
+- The [TransformStyle](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/kotlin/io/getstream/chat/android/ui/TransformStyle.kt) class to override view attributes programmatically.
+
+### Global View Style Customization
+
+If you want to customize view styles programmatically you can override corresponding `StyleTransformer` in the `TransformStyle` class: 
+
+```kotlin
+TransformStyle.avatarStyleTransformer = StyleTransformer { avatarStyle ->
+    avatarStyle.copy(
+        onlineIndicatorColor = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.channelListStyleTransformer = StyleTransformer { channelListViewStyle ->
+    channelListViewStyle.copy(
+        optionsEnabled = false,
+        // more overrides here
+    )
+}
+TransformStyle.messageListStyleTransformer = StyleTransformer { messageListViewStyle ->
+    messageListViewStyle.copy(
+        backgroundColor = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.messageListItemStyleTransformer = StyleTransformer { messageListItemStyle ->
+    messageListItemStyle.copy(
+        messageBackgroundColorMine = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.messageInputStyleTransformer = StyleTransformer { messageInputViewStyle ->
+    messageInputViewStyle.copy(
+        backgroundColor = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.scrollButtonStyleTransformer = StyleTransformer { scrollButtonViewStyle ->
+    scrollButtonViewStyle.copy(
+        scrollButtonColor = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.viewReactionsStyleTransformer = StyleTransformer { viewReactionsViewStyle ->
+    viewReactionsViewStyle.copy(
+        bubbleColorMine = Color.BLUE,
+        // more overrides here
+    )
+}
+TransformStyle.editReactionsStyleTransformer = StyleTransformer { editReactionsViewStyle ->
+    editReactionsViewStyle.copy(
+        bubbleColorMine = Color.BLUE,
+        // more overrides here
+    )
+}
+```
