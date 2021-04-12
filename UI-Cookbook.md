@@ -22,7 +22,8 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Chat Customizations](#chat-customizations)
     * [Changing Components](#changing-components)
     * [Changing Message Input View](#changing-message-input-view)
-    * [Changing Messages Style](#changing-messages-style)
+    * [Changing Messages Style Using XML](#changing-messages-style-using-xml)
+    * [Changing Messages Style Programmatically](#changing-messages-style-programmatically)
   * [Creating Custom Message List View Holder Factory](#creating-custom-message-list-view-holder-factory)
 * [Suggestion List View](#suggestion-list-view)
   * [Connecting Suggestion List View With Message Input View](#connecting-suggestion-list-view-with-message-input-view)
@@ -711,7 +712,8 @@ TransformStyle.messageInputStyleTransformer = StyleTransformer { viewStyle ->
 ```
 NOTE: The transformer should be set before the view is rendered to make sure that the new style was applied.
 
-#### Changing Messages Style
+
+#### Changing Messages Style Using XML
 Let's change the style of messages sent by the current user.
 | Light Mode | Dark Mode |
 | --- | --- |
@@ -735,6 +737,46 @@ In order to do that, we need to add additional attributes to _MessageListView_:
         app:streamUiMessageTextColorTheirs="#000000"
         />
 ```
+
+#### Changing Messages Style Programmatically
+Both _MessageListView_ and its view holders can be configured programmatically (a list of supported customizations can be found [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-view-style/index.html) and [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.message.list/-message-list-item-style/index.html)):
+Let's make an example and try to modify the default view which allows scrolling to the bottom when the new message arrives:
+| Before | After |
+| --- | --- |
+|<img width="325" alt="Screenshot 2021-04-12 at 11 53 58" src="https://user-images.githubusercontent.com/17440581/114376835-4aee8280-9b86-11eb-827d-f0db60b150e7.png">|<img width="325" alt="Screenshot 2021-04-12 at 11 56 15" src="https://user-images.githubusercontent.com/17440581/114376840-4c1faf80-9b86-11eb-9dfe-1cea7af8af6b.png">|
+
+In order to achieve such effect we need to provide custom _TransformStyle.messageListStyleTransformer_:
+```kotlin
+TransformStyle.messageListStyleTransformer = StyleTransformer { defaultViewStyle ->
+    defaultViewStyle.copy(
+        scrollButtonViewStyle = defaultViewStyle.scrollButtonViewStyle.copy(
+            scrollButtonColor = Color.RED,
+            scrollButtonUnreadEnabled = false,
+            scrollButtonIcon = ContextCompat.getDrawable(requireContext(), R.drawable.stream_ui_ic_clock)!!,
+        ),
+    )
+}
+```
+
+Let's make another example and apply the green style from the previous paragraph, but this time programmatically:
+| Before | After |
+| --- | --- |
+|<img width="325" alt="Screenshot 2021-04-12 at 12 03 07" src="https://user-images.githubusercontent.com/17440581/114378044-99505100-9b87-11eb-960d-a9134d0959a2.png">|<img width="325" alt="Screenshot 2021-04-12 at 12 06 24" src="https://user-images.githubusercontent.com/17440581/114378048-99e8e780-9b87-11eb-855b-c4b17049a3bf.png">|
+
+We are going to use custom _TransformStyle.messageListItemStyleTransformer_:
+```kotlin
+TransformStyle.messageListItemStyleTransformer = StyleTransformer { defaultViewStyle ->
+    defaultViewStyle.copy(
+        messageBackgroundColorMine = Color.parseColor("#70AF74"),
+        messageBackgroundColorTheirs = Color.WHITE,
+        textStyleMine = defaultViewStyle.textStyleMine.copy(color = Color.WHITE),
+        textStyleTheirs = defaultViewStyle.textStyleTheirs.copy(color = Color.BLACK),
+    )
+}
+```
+
+NOTE: The transformers should be set before the views are rendered to make sure that the new style was applied.
+
 ### Creating Custom Message List View Holder Factory
 _MessageListView_ provides a mechanism for completely changing the default view holders, as well as introducing different types of views. All you need to do is to provide your own _MessageListItemViewHolderFactory_. Let's say that we want to move all message bubbles to the right, make their background green, and add a signature below every message.
 | Light Mode | Dark Mode |
