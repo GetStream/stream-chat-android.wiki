@@ -34,7 +34,7 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
   * [Binding Search View Components](#binding-search-view-components)
 * [Attachment Gallery](#attachment-gallery)
   * [Navigating To Attachment Gallery](#navigating-to-attachment-gallery)
-* [Global Customization](global-customization)
+* [Global Customization](#global-customization)
   * [Global View Style Customization](#global-view-style-customization)
 ---
 
