@@ -720,7 +720,7 @@ val channelClient = client.channel(channelType = "messaging", channelId = "gener
 
 channelClient.create(
     members = listOf("thierry", "tomasso"),
-    mapOf(
+    extraData = mapOf(
         "source" to "user",
         "source_detail" to mapOf("user_id" to 123),
         "channel_detail" to mapOf(
