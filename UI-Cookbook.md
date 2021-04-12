@@ -28,7 +28,6 @@ Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it
 * [Mention List View](#mention-list-view)
   * [Binding Mention List View With View Model](#adding-mention-list-view-and-binding-with-view-model)
   * [Handling Mention List View Actions](#handling-mention-list-view-actions)
-  * [UI Customisation](#ui-customisation)
 * [Search View](#search-view)
   * [Creating Search View Layout](#creating-search-view-layout)
   * [Binding Search View Components](#binding-search-view-components)
@@ -888,117 +887,6 @@ mentionListView.setMentionSelectedListener { message ->
 ```
 The full list of available listeners is available [here](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/stream-chat-android-ui-components/io.getstream.chat.android.ui.mention.list/-mention-list-view/index.html).
 
-### UI customisation
-MessageInputView can be customised with two ways: Using XML and programatically. 
-
-#### Using XML
-Many attributes from this view can be configured, like changing its colour, the border and the colour of the message input, fonts, components visibility... The whole list can be found [here](https://github.com/GetStream/stream-chat-android/blob/main/stream-chat-android-ui-components/src/main/res/values/attrs_message_input_view.xml).
-
-One example of configuration:
-
-```
-<io.getstream.chat.android.ui.message.input.MessageInputView
-    android:id="@+id/messageInputView"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:background="@color/grey_light"
-    app:streamUiMessageInputEditTextBackgroundDrawable="@drawable/stream_ui_shape_edit_text_squared"
-    app:streamUiMessageInputTextStyle="italic"
-    app:streamUiMessageInputDividerBackgroundDrawable="@drawable/stream_ui_divider_green"
-    app:streamUiMessageInputTextColor="@color/stream_ui_white"
-    />
-```
-
-Will create this version of the MessageInputView:
-
-![example1 1](https://user-images.githubusercontent.com/10619102/113179964-915aed80-9226-11eb-8060-c6179ee5d3f4.jpeg)
-
-With a different configuration...
-```
-<io.getstream.chat.android.ui.message.input.MessageInputView
-    android:id="@+id/messageInputView"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/messageListView"
-    app:streamUiMessageInputEditTextBackgroundDrawable="@drawable/stream_ui_shape_edit_text_rounded"
-    app:streamUiMessageInputTextStyle="italic"
-    android:background="@color/stream_ui_black"
-    app:streamUiMessageInputDividerBackgroundDrawable="@drawable/stream_ui_divider_green"
-    app:streamUiMessageInputTextColor="@color/stream_ui_white"
-    />
-```
-
-we get:
-
-![example2 1](https://user-images.githubusercontent.com/10619102/113180284-f0b8fd80-9226-11eb-8e91-6b90adbe5075.jpeg)
-
-And different configurations can be used to achieve the desired appearance of `MessageListView`. If you don't have the need to change this View appearance at runtime, XML should be enough. But if you need to able to customise it at runtime, then you can use `MessageInputViewStyle` as described in the next section. 
-
-#### Configuring programmatically using `MessageInputViewStyle` 
-Many views in this SDK can be configured by changing the configuration class inside [TransformStyle](https://github.com/GetStream/stream-chat-android/blob/develop/stream-chat-android-ui-components/src/main/kotlin/io/getstream/chat/android/ui/TransformStyle.kt). 
-
-Just change the instance of `messageInputStyleTransformer` at any moment and the next time this view is drawn in the screen, it will respect the configuration in `MessageInputViewStyle`. Example: 
-
-Kotlin:
-```
-TransformStyle.messageInputStyleTransformer = StyleTransformer { viewStyle ->
-    viewStyle.copy(
-        messageInputTextColor = ContextCompat.getColor(requireContext(), R.color.stream_ui_white)
-    )
-}
-```
-Java:
-```
-TextStyle textStyleGeneric = new TextStyle(
-        0,
-        "fontAsserts",
-        Typeface.NORMAL,
-        requireContext().getResources().getDimensionPixelSize(R.dimen.stream_ui_text_medium),
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        "some hint",
-        ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-        Typeface.DEFAULT
-);
-
-Drawable genericDrawable =
-        ContextCompat.getDrawable(getContext(), R.drawable.stream_ui_ic_command);
-
-        TransformStyle.INSTANCE.setMessageInputStyleTransformer(viewStyle ->
-            new MessageInputViewStyle(
-            true,
-            genericDrawable,
-            true,
-            genericDrawable,
-            requireContext().getResources().getDimension(R.dimen.stream_ui_text_medium),
-            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-            textStyleGeneric,
-            true,
-            true,
-            true,
-            genericDrawable,
-            genericDrawable,
-            true,
-            true,
-            textStyleGeneric,
-            textStyleGeneric,
-            textStyleGeneric,
-            true,
-            textStyleGeneric,
-            textStyleGeneric,
-            genericDrawable,
-            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-            ContextCompat.getColor(getContext(), R.color.stream_ui_black),
-            genericDrawable,
-            genericDrawable,
-            20,
-            genericDrawable
-        )
-);
-```
 
 ## Search View
 The SDK provides two views: _SearchInputView_ and _SearchResultListView_ which can be used to search and display messages that contain specific text in all channels in which the current user is a member.
