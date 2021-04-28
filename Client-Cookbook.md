@@ -1821,6 +1821,8 @@ client.connectUser(user, "user-token").enqueue { result ->
 ```
 > When invisible is set to true, the current user will appear as offline to other users.
 
+> **NOTE:** User's invisible status can only be set while calling `connectUser` method.
+
 #### Listening to User Presence Changes
 
 These 3 endpoints allow you to watch user presence:
@@ -1882,7 +1884,7 @@ client.subscribeFor<UserPresenceChangedEvent> { event ->
 }
 ```
 
-A users online status change can be handled via event delegation by subscribing to the `user.presence.changed` event the same you do for any other event.
+Users' online status change can be handled via event delegation by subscribing to the `user.presence.changed` event the same you do for any other event.
 
 ## Typing Indicators
 
