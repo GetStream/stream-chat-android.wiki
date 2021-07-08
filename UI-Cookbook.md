@@ -1,8 +1,9 @@
+# This Cookbook is no longer maintained. Please use the new [UI Components documentation](https://getstream.io/chat/docs/sdk/android/ui/getting-started/) instead.
 
 This cookbook provides additional information on how to use `UI SDK`.
 Comparing to [Docs](https://getstream.io/chat/docs/android/?language=kotlin), it contains more advanced code snippets with explanations
 
-#### Summaryc
+### Summary
 
 * [Setup](#setup)
   * [Initialize SDK](#initialize-sdk)
