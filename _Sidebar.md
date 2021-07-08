@@ -1,11 +1,13 @@
 # [[Home]]
 
 # Client
+- [Documentation](https://getstream.io/chat/docs/android/?language=kotlin)
 - [Cookbook](https://github.com/GetStream/stream-chat-android/wiki/Client-Cookbook)
 - [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-client/index.html)
 
 # UI Components
-- [Cookbook](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
+- [Documentation](https://getstream.io/chat/docs/sdk/android/ui/getting-started/)
+- [Cookbook (Deprecated)](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
 - [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html)
 
 # Migration guides
