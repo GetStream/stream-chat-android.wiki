@@ -14,6 +14,6 @@ A set of reusable UI components
 
 ### Quick links:
 
-- [**Documentation**](https://getstream.io/chat/docs/sdk/android/ui/getting-started/)
+- [**Documentation**](https://getstream.io/chat/docs/sdk/android/ui/overview/)
 - [**Cookbook** (Deprecated)](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook) Real-world code examples showcasing the usage of the SDK
 - [**Dokka**](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html) Generated API docs
