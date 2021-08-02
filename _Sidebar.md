@@ -6,7 +6,7 @@
 - [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-client/index.html)
 
 # UI Components
-- [Documentation](https://getstream.io/chat/docs/sdk/android/ui/getting-started/)
+- [Documentation](https://getstream.io/chat/docs/sdk/android/ui/overview/)
 - [Cookbook (Deprecated)](https://github.com/GetStream/stream-chat-android/wiki/UI-Cookbook)
 - [Dokka](https://getstream.github.io/stream-chat-android/stream-chat-android-ui-components/index.html)
 
